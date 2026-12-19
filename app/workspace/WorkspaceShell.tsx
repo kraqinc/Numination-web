@@ -27,6 +27,7 @@ type WorkspaceShellProps = {
   title?: string;
   actions?: ReactNode;
   children: ReactNode;
+  currentChatId?: string | null;
 };
 
 const NAV = [
@@ -36,7 +37,7 @@ const NAV = [
   { id: "connectors", label: "Conectores", href: "/connectors", icon: Plug },
 ] as const;
 
-export function WorkspaceShell({ active, title, actions, children }: WorkspaceShellProps) {
+export function WorkspaceShell({ active, title, actions, children, currentChatId = null }: WorkspaceShellProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [recentChats, setRecentChats] = useState<ChatSummary[]>([]);
@@ -153,7 +154,8 @@ export function WorkspaceShell({ active, title, actions, children }: WorkspaceSh
             <Link
               key={chat.id}
               href={"/chat?chat=" + encodeURIComponent(chat.id)}
-              className={styles.recentItem}
+              className={styles.recentItem + (currentChatId === chat.id ? " " + styles.recentItemActive : "")}
+              aria-current={currentChatId === chat.id ? "page" : undefined}
               onClick={() => {
                 setSidebarOpen(false);
                 window.dispatchEvent(new CustomEvent("numination:open-chat", {

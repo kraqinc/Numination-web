@@ -16,6 +16,19 @@ export type ChatMessage = {
   created_at?: string;
 };
 
+const CHAT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function isValidChatId(value: unknown): value is string {
+  return typeof value === "string" && CHAT_ID_PATTERN.test(value);
+}
+
+function requireChatId(value: unknown): string {
+  if (!isValidChatId(value)) {
+    throw new Error("No se puede consultar esta conversación: falta un ID de chat válido.");
+  }
+  return value;
+}
+
 function apiBase(): string {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!base) throw new Error("Falta NEXT_PUBLIC_SUPABASE_URL");
@@ -31,6 +44,18 @@ export async function apiFetch<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<T> {
+  if (typeof path !== "string" || !path.startsWith("/")) {
+    throw new Error("La ruta de la API debe ser una ruta relativa válida.");
+  }
+  const chatMessagesMatch = path.match(/^\/chats\/([^/]+)\/messages(?:[?#]|$)/);
+  if (chatMessagesMatch) {
+    let chatId = chatMessagesMatch[1];
+    try { chatId = decodeURIComponent(chatId); } catch {
+      throw new Error("El ID de la conversación no tiene un formato válido.");
+    }
+    requireChatId(chatId);
+  }
+
   const access = await token();
   if (!access) throw new Error("UNAUTHENTICATED");
 
@@ -73,16 +98,17 @@ export async function createChat(title?: string): Promise<ChatSummary> {
       isGhost: false,
     }),
   });
-  if (!data.chat?.id) {
-    throw new Error("El servidor no devolvió el chat creado.");
+  if (!isValidChatId(data.chat?.id)) {
+    throw new Error("El servidor no devolvió un ID válido para el chat creado.");
   }
   return data.chat;
 }
 
 export async function listMessages(chatId: string): Promise<ChatMessage[]> {
+  const id = requireChatId(chatId);
   const data = await apiFetch<
     { messages?: ChatMessage[] } | ChatMessage[]
-  >(`/chats/${chatId}/messages`);
+  >(`/chats/${encodeURIComponent(id)}/messages`);
   if (Array.isArray(data)) return data;
   return data.messages ?? [];
 }
@@ -105,6 +131,7 @@ export async function queueChatMessage(
   prompt: string,
   chatId: string,
 ): Promise<{ jobId: string; pollAfterMs: number }> {
+  const id = requireChatId(chatId);
   const data = await apiFetch<{ jobId?: string; pollAfterMs?: number }>(
     "/ai/chat/queue",
     {
@@ -114,7 +141,7 @@ export async function queueChatMessage(
         mode: "chat",
         overthink: false,
         webSearch: false,
-        chatId,
+        chatId: id,
       }),
     },
   );
@@ -130,5 +157,6 @@ export async function queueChatMessage(
 }
 
 export async function getChatAiJob(jobId: string): Promise<AiChatJob> {
+  if (!isValidChatId(jobId)) throw new Error("El identificador de la respuesta no es válido.");
   return apiFetch<AiChatJob>(`/ai/jobs/${encodeURIComponent(jobId)}`);
 }

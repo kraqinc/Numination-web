@@ -1,3 +1,12 @@
+.routeFallback {
+  display: grid;
+  width: 100%;
+  min-height: 100dvh;
+  place-items: center;
+  background: #1b1b1b;
+  color: #aaa;
+  font: 13px var(--font-geist-sans), system-ui, sans-serif;
+}
 .chatScreen {
   display: flex;
   flex: 1 1 auto;
@@ -6,6 +15,7 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
+  max-height: 100%;
   overflow: hidden;
   background: #1b1b1b;
   color: #eeeeee;
@@ -19,6 +29,7 @@
   width: 100%;
   min-width: 0;
   min-height: 0;
+  box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -185,6 +196,8 @@
   box-shadow: 0 0 0 3px #b8b5ae18;
 }
 .composerDock {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   width: min(100%, 760px);
   min-width: 0;
@@ -232,6 +245,8 @@
 }
 @media (max-width: 520px) {
   .chatBody { justify-content: center; padding: 16px 12px 8px; }
+  .chatScreen { min-height: 0; height: 100%; }
+  .composerDock { flex-shrink: 0; }
   .hero { width: 100%; margin: -1vh auto 0; }
   .hero h1 { margin-bottom: 22px; font-size: 21px; }
   .composer {

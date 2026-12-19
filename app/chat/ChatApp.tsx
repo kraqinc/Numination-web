@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Send } from "lucide-react";
 import { WorkspaceShell } from "@/app/workspace/WorkspaceShell";
 import { supabase } from "@/app/shared/lib/supabase";
 import {
   createChat,
   getChatAiJob,
+  isValidChatId,
   listMessages,
   queueChatMessage,
   type ChatMessage,
@@ -26,6 +27,8 @@ function wait(ms: number) {
 
 export function ChatApp() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedChatId = searchParams.get("chat");
   const [ready, setReady] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -36,7 +39,8 @@ export function ChatApp() {
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const loadSequenceRef = useRef(0);
   const sendSequenceRef = useRef(0);
-  const ignoreChatQueryRef = useRef(false);
+  const routeSyncTargetRef = useRef<string | null | undefined>(undefined);
+  const lastHandledQueryRef = useRef<string | null>(null);
   const tempIdRef = useRef(0);
 
   useEffect(() => {
@@ -55,6 +59,12 @@ export function ChatApp() {
   }, [router]);
 
   const openChat = useCallback(async (id: string) => {
+    if (!isValidChatId(id)) {
+      setActiveId(null);
+      setMessages([]);
+      setError("El enlace de esta conversación no contiene un ID válido.");
+      return;
+    }
     const sequence = ++loadSequenceRef.current;
     sendSequenceRef.current += 1;
     setSending(false);
@@ -75,7 +85,7 @@ export function ChatApp() {
   }, []);
 
   const newChat = useCallback(() => {
-    ignoreChatQueryRef.current = true;
+    routeSyncTargetRef.current = null;
     loadSequenceRef.current += 1;
     sendSequenceRef.current += 1;
     setActiveId(null);
@@ -83,13 +93,15 @@ export function ChatApp() {
     setInput("");
     setSending(false);
     setError("");
-    router.replace("/chat");
+    router.replace("/chat", { scroll: false });
   }, [router]);
 
   useEffect(() => {
     const handleOpen = (event: Event) => {
       const id = (event as CustomEvent<{ chatId?: string }>).detail?.chatId;
-      if (id) void openChat(id);
+      if (typeof id !== "string" || !id) return;
+      routeSyncTargetRef.current = id;
+      void openChat(id);
     };
     const handleNew = () => newChat();
 
@@ -102,13 +114,22 @@ export function ChatApp() {
   }, [newChat, openChat]);
 
   useEffect(() => {
-    if (!ready || typeof window === "undefined") return;
-    if (ignoreChatQueryRef.current) return;
-    const requested = new URLSearchParams(window.location.search).get("chat");
-    if (requested && requested !== activeId) {
-      void openChat(requested);
+    if (!ready) return;
+
+    if (routeSyncTargetRef.current !== undefined) {
+      if (requestedChatId !== routeSyncTargetRef.current) return;
+      routeSyncTargetRef.current = undefined;
     }
-  }, [ready, activeId, openChat]);
+
+    if (!requestedChatId) {
+      lastHandledQueryRef.current = null;
+      return;
+    }
+    if (lastHandledQueryRef.current === requestedChatId) return;
+
+    lastHandledQueryRef.current = requestedChatId;
+    if (requestedChatId !== activeId) void openChat(requestedChatId);
+  }, [ready, requestedChatId, activeId, openChat]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -253,7 +274,7 @@ export function ChatApp() {
   const showHero = messages.length === 0 && !sending;
 
   return (
-    <WorkspaceShell active="chat">
+    <WorkspaceShell active="chat" currentChatId={activeId}>
       <div className={styles.chatScreen}>
         <div className={styles.chatBody}>
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
