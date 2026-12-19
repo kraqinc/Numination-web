@@ -103,7 +103,7 @@ export function VerifyAgeScreen() {
   }
 
   return (
-    
+    <AuthShell title="Antes de empezar">
       <AuthCard>
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-700">
           <ShieldCheck size={26} aria-hidden="true" />

@@ -111,7 +111,7 @@ function VerifyEmailContent() {
   const correoValido = EMAIL_RE.test(emailParam);
 
   return (
-    
+    <AuthShell title="Verifica tu correo">
       <AuthCard>
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-700">
           <Mail size={25} aria-hidden="true" />
