@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Loader2, LockKeyhole, RefreshCw } from "lucide-react";
+import { Check, Loader2, LockKeyhole } from "lucide-react";
 import { WorkspaceShell } from "@/app/workspace/WorkspaceShell";
 import {
   capturePaypalOrder,
@@ -11,19 +11,13 @@ import {
 } from "@/app/workspace/api";
 import styles from "./plans.module.css";
 
-const BENEFITS: Record<string, string[]> = {
-  basic: ["2.000 créditos", "Chat IA", "Coder básico", "Generación de imágenes limitada", "Numi Voice básico", "Historial de conversaciones", "Memoria básica", "Skills básicas", "Subida de archivos"],
-  pro: ["5.500 créditos", "Modelos avanzados", "Coder mejorado", "Generación y edición de imágenes ampliada", "Numi Voice ampliado", "Skills personalizadas", "Memoria ampliada", "Búsqueda web", "Mayor contexto", "Prioridad normal en el procesamiento"],
-  max: ["10.000 créditos", "Acceso a los modelos más potentes", "Coder avanzado", "Análisis de repositorios", "Edición de múltiples archivos", "Agentes de IA", "Generación y edición con mayor prioridad", "Skills avanzadas", "Memoria de proyectos", "Mayor capacidad de archivos", "Procesamiento prioritario"],
-  business: ["20.500 créditos", "Todas las funciones de Max", "Espacios de trabajo compartidos", "Colaboración entre miembros", "Gestión de equipos", "Roles y permisos", "Memoria compartida de proyectos", "Agentes para tareas empresariales", "Archivos compartidos", "Panel de consumo de créditos", "Administración centralizada", "Soporte prioritario"],
+const BENEFITS: Record<"PRO" | "ULTIMATE", string[]> = {
+  PRO: ["Modelos avanzados", "Coder mejorado", "Generación y edición de imágenes", "Numi Voice", "Skills personalizadas", "Memoria ampliada", "Búsqueda web", "Mayor contexto"],
+  ULTIMATE: ["Acceso a modelos de mayor capacidad", "Coder avanzado", "Análisis de repositorios", "Edición de múltiples archivos", "Agentes de IA", "Generación y edición de imágenes prioritarias", "Skills avanzadas", "Memoria de proyectos", "Mayor capacidad de archivos", "Procesamiento prioritario"],
 };
 
-function keyFor(plan: BillingPlan) {
-  const value = (plan.id + " " + plan.title).toLowerCase();
-  if (value.includes("business")) return "business";
-  if (value.includes("max")) return "max";
-  if (value.includes("pro")) return "pro";
-  return "pro";
+function keyFor(plan: BillingPlan): "PRO" | "ULTIMATE" {
+  return plan.tier === "ULTIMATE" ? "ULTIMATE" : "PRO";
 }
 function formatCredits(value: number) {
   return new Intl.NumberFormat("es-CO").format(value);
@@ -113,32 +107,23 @@ export default function PlansPage() {
           <div className={styles.loading}><Loader2 size={19} className={styles.spin} /> Consultando planes…</div>
         ) : (
           <div className={styles.grid}>
-            <article className={styles.planCard}>
-              <h3>Basic</h3>
-              <p className={styles.description}>Para empezar a explorar</p>
-              <div className={styles.price}>Gratis</div>
-              <small>$0 / mes</small>
-              <button type="button" className={styles.currentPlan} disabled>Plan actual</button>
-              <ul>{BENEFITS.basic.map((item) => <li key={item}><Check size={14} /> {item}</li>)}</ul>
-            </article>
-
             {plans.map((plan) => {
               const key = keyFor(plan);
-              const current = key === "max" || plan.bestValue;
+              const current = plan.bestValue === true;
               const busy = working === plan.id;
               const price = plan.priceLabel || (plan.priceCop > 0 ? "COP " + new Intl.NumberFormat("es-CO").format(plan.priceCop) : "Consultar precio");
               return (
                 <article key={plan.id} className={styles.planCard + (current ? " " + styles.featured : "")}>
                   {current ? <span className={styles.recommended}>Recomendado</span> : null}
                   <h3>{plan.title.replace(/^Numination\s*/i, "")}</h3>
-                  <p className={styles.description}>{key === "pro" ? "Potencia tu productividad diaria" : key === "max" ? "Para creadores y desarrolladores avanzados" : "Para equipos y organizaciones"}</p>
+                  <p className={styles.description}>{key === "PRO" ? "Potencia tu productividad diaria" : "Para creadores y desarrolladores avanzados"}</p>
                   <div className={styles.price}>{price}</div>
-                  <small>USD / mes</small>
+                  <small>{formatCredits(plan.credits)} créditos · {plan.period === "monthly" ? "cada 30 días" : "por periodo"}</small>
                   <button type="button" className={current ? styles.subscribeLight : styles.subscribe} onClick={() => void subscribe(plan)} disabled={!paypalEnabled || Boolean(working)}>
                     {busy ? <Loader2 size={14} className={styles.spin} /> : null}
                     {paypalEnabled ? "Suscribirse con PayPal" : "PayPal no disponible"}
                   </button>
-                  <ul>{(BENEFITS[key] || BENEFITS.pro).map((item) => <li key={item}><Check size={14} /> {item}</li>)}</ul>
+                  <ul>{BENEFITS[key].map((item) => <li key={item}><Check size={14} /> {item}</li>)}</ul>
                 </article>
               );
             })}
