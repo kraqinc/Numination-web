@@ -161,37 +161,3 @@ a {
 a:hover {
   color: var(--color-primary-container);
 }
-
-/* SEO Dark Green Theme global overrides for SEO pages */
-html[lang="es"] {
-  --color-surface: var(--seo-bg);
-  --color-on-surface: var(--seo-text);
-  --color-on-surface-variant: var(--seo-text-muted);
-  --color-outline: var(--seo-border);
-  --color-primary: var(--seo-accent);
-  --color-primary-container: var(--seo-accent);
-  --color-on-primary: var(--seo-bg);
-}
-
-html[lang="es"] body {
-  background-color: var(--seo-bg);
-  color: var(--seo-text);
-}
-
-html[lang="es"] a {
-  color: var(--seo-accent);
-}
-
-html[lang="es"] a:hover {
-  color: var(--seo-accent-hover);
-}
-
-html[lang="es"] ::selection {
-  background-color: var(--seo-accent);
-  color: var(--seo-bg);
-}
-
-html[lang="es"] :focus-visible {
-  outline: 2px solid var(--seo-accent);
-  outline-offset: 3px;
-}

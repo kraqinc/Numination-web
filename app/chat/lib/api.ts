@@ -5,6 +5,8 @@ export type ChatSummary = {
   title?: string | null;
   created_at?: string;
   updated_at?: string;
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type ChatMessage = {
@@ -63,10 +65,18 @@ export async function listChats(): Promise<ChatSummary[]> {
 }
 
 export async function createChat(title?: string): Promise<ChatSummary> {
-  return apiFetch<ChatSummary>("/chats", {
+  const data = await apiFetch<{ chat?: ChatSummary }>("/chats", {
     method: "POST",
-    body: JSON.stringify({ title: title || "Nuevo chat" }),
+    body: JSON.stringify({
+      title: title || "Nuevo chat",
+      mode: "chat",
+      isGhost: false,
+    }),
   });
+  if (!data.chat?.id) {
+    throw new Error("El servidor no devolvió el chat creado.");
+  }
+  return data.chat;
 }
 
 export async function listMessages(chatId: string): Promise<ChatMessage[]> {
@@ -77,12 +87,48 @@ export async function listMessages(chatId: string): Promise<ChatMessage[]> {
   return data.messages ?? [];
 }
 
-export async function sendMessage(
+export type AiChatJob = {
+  jobId: string;
+  status: "queued" | "processing" | "completed" | "failed" | string;
+  pollAfterMs?: number | null;
+  streamText?: string;
+  result?: {
+    response?: string;
+    userMessageId?: string;
+    assistantMessageId?: string;
+    remainingCredits?: number;
+  } | null;
+  error?: { code?: string; message?: string } | null;
+};
+
+export async function queueChatMessage(
+  prompt: string,
   chatId: string,
-  content: string,
-): Promise<{ user?: ChatMessage; assistant?: ChatMessage; messages?: ChatMessage[] }> {
-  return apiFetch(`/chats/${chatId}/messages`, {
-    method: "POST",
-    body: JSON.stringify({ content }),
-  });
+): Promise<{ jobId: string; pollAfterMs: number }> {
+  const data = await apiFetch<{ jobId?: string; pollAfterMs?: number }>(
+    "/ai/chat/queue",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        prompt,
+        mode: "chat",
+        overthink: false,
+        webSearch: false,
+        chatId,
+      }),
+    },
+  );
+
+  if (!data.jobId) {
+    throw new Error("La API no devolvió el identificador de la respuesta.");
+  }
+
+  return {
+    jobId: data.jobId,
+    pollAfterMs: typeof data.pollAfterMs === "number" ? data.pollAfterMs : 1500,
+  };
+}
+
+export async function getChatAiJob(jobId: string): Promise<AiChatJob> {
+  return apiFetch<AiChatJob>(`/ai/jobs/${encodeURIComponent(jobId)}`);
 }

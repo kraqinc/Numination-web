@@ -33,6 +33,28 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background-color: var(--seo-bg);
+  color: var(--seo-text);
+  font-family: var(--seo-font-sans);
+  color-scheme: dark;
+}
+
+.pageWrapper a {
+  color: var(--seo-accent);
+}
+
+.pageWrapper a:hover {
+  color: var(--seo-accent-hover);
+}
+
+.pageWrapper ::selection {
+  background-color: var(--seo-accent);
+  color: var(--seo-bg);
+}
+
+.pageWrapper :focus-visible {
+  outline: 2px solid var(--seo-accent);
+  outline-offset: 3px;
 }
 
 .header {

@@ -65,6 +65,23 @@ export function WorkspaceShell({ active, title, actions, children }: WorkspaceSh
     return () => { alive = false; };
   }, [router]);
 
+  useEffect(() => {
+    let alive = true;
+    const refreshRecentChats = async () => {
+      try {
+        const chats = await listChats();
+        if (alive) setRecentChats(chats);
+      } catch {
+        // Mantener la lista visible si falla una actualización puntual.
+      }
+    };
+    window.addEventListener("numination:chats-updated", refreshRecentChats);
+    return () => {
+      alive = false;
+      window.removeEventListener("numination:chats-updated", refreshRecentChats);
+    };
+  }, []);
+
   const visibleChats = useMemo(() => {
     const query = search.trim().toLowerCase();
     const rows = recentChats.filter((chat) =>
@@ -114,7 +131,12 @@ export function WorkspaceShell({ active, title, actions, children }: WorkspaceSh
               <Link
                 key={item.id}
                 href={item.href}
-                onClick={() => setSidebarOpen(false)}
+                onClick={() => {
+                  setSidebarOpen(false);
+                  if (item.id === "chat") {
+                    window.dispatchEvent(new Event("numination:new-chat"));
+                  }
+                }}
                 className={styles.navItem + (active === item.id ? " " + styles.navItemActive : "")}
                 aria-current={active === item.id ? "page" : undefined}
               >
@@ -132,7 +154,12 @@ export function WorkspaceShell({ active, title, actions, children }: WorkspaceSh
               key={chat.id}
               href={"/chat?chat=" + encodeURIComponent(chat.id)}
               className={styles.recentItem}
-              onClick={() => setSidebarOpen(false)}
+              onClick={() => {
+                setSidebarOpen(false);
+                window.dispatchEvent(new CustomEvent("numination:open-chat", {
+                  detail: { chatId: chat.id },
+                }));
+              }}
               title={chat.title || "Sin título"}
             >
               {chat.title || "Sin título"}
@@ -182,7 +209,7 @@ export function WorkspaceShell({ active, title, actions, children }: WorkspaceSh
             <Link href="/plans" className={styles.mobilePlans}>Planes</Link>
           </div>
         )}
-        <div className={styles.mainContent}>{children}</div>
+        <div className={styles.mainContent + (active === "chat" ? " " + styles.chatMainContent : "")}>{children}</div>
       </main>
     </div>
   );
