@@ -7,6 +7,7 @@ import {
   Menu,
   Plus,
   Folder,
+  Code2,
   Paperclip,
   Plug,
   Bell,
@@ -27,22 +28,9 @@ import {
 import styles from "./chat.module.css";
 
 const SUGGESTIONS = [
-  {
-    title: "Explicar un concepto",
-    desc: "Desglosa temas complejos de forma clara",
-  },
-  {
-    title: "Planificar un proyecto",
-    desc: "Estructura fases, metas y entregables",
-  },
-  {
-    title: "Redactar un correo",
-    desc: "Crea mensajes profesionales al instante",
-  },
-  {
-    title: "Resumir un texto",
-    desc: "Extrae las ideas clave en segundos",
-  },
+  { title: "Resumir un texto", desc: "Extrae las ideas clave" },
+  { title: "Planear mi semana", desc: "Organiza tus prioridades" },
+  { title: "Darme ideas", desc: "Empieza con una idea nueva" },
 ];
 
 export function ChatApp() {
@@ -188,7 +176,7 @@ export function ChatApp() {
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}>
         <div className={styles.sidebarHead}>
           <Link href="/" className={styles.brand}>
-            Numination.
+            Numination
           </Link>
         </div>
 
@@ -198,7 +186,7 @@ export function ChatApp() {
 
         <nav className={styles.nav}>
           <Link href="/chat"><Folder size={16} /> Proyectos</Link>
-          <Link href="/chat"><Paperclip size={16} /> Artefactos</Link>
+          <Link href="/coder"><Code2 size={16} /> Coder</Link>
           <Link href="/chat"><Plug size={16} /> Conectores</Link>
           <Link href="/chat"><Bell size={16} /> Notificaciones</Link>
           <Link href="/chat">
@@ -242,6 +230,15 @@ export function ChatApp() {
             aria-label="Menú"
           >
             <Menu size={20} />
+          </button>
+          <div className={styles.workspaceLabel}>
+            <span>Numination</span>
+            <span className={styles.workspaceDivider} />
+            <span className={styles.assistantLabel}>Asistente AI</span>
+          </div>
+          <button type="button" className={styles.topbarNewChat} onClick={onNewChat}>
+            <Plus size={15} />
+            <span>Nuevo chat</span>
           </button>
         </div>
 

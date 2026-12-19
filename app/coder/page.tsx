@@ -8,7 +8,7 @@ import {
   Code2,
   Copy,
   ExternalLink,
-  FileCode2,
+  FileCode,
   Menu,
   MessageSquare,
   Monitor,
@@ -166,7 +166,7 @@ export default function CoderPage() {
                   className={activeTab === "PlanCard.tsx" ? styles.fileTabActive : styles.fileTab}
                   onClick={() => setActiveTab("PlanCard.tsx")}
                 >
-                  <FileCode2 size={14} /> PlanCard.tsx
+                  <FileCode size={14} /> PlanCard.tsx
                 </button>
                 <button
                   type="button"
