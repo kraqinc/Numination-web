@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { urls } from "@/app/shared/lib/urls";
+import { DownloadButton } from "@/app/landing/components/DownloadButton";
 import s from "./downloads.module.css";
-import { DownloadsClient } from "./DownloadsClient";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -88,7 +88,7 @@ export default function DownloadsPage() {
             <p>Descarga la app de IA para programar: elige tu plataforma y empieza en segundos.</p>
           </section>
 
-          <DownloadsClient />
+          <section className={s.downloadPanel} aria-label="Descargas disponibles"><DownloadButton /></section>
 
           <section className={s.info}>
             <div className={s.infoCard}>
