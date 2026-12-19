@@ -137,9 +137,7 @@ export function LoginScreen() {
   }
 
   return (
-    <AuthShell>
-      <img src="/favicon.ico" alt="" className={styles.logo} width={48} height={48} />
-
+    <AuthShell image="Login.webp" title="Inicio de sesión">
       {step === "options" && (
         <>
           <h1 className={styles.title}>Inicia sesión en Numination</h1>

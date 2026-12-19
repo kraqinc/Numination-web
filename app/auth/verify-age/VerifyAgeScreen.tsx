@@ -8,6 +8,7 @@ import PremiumSkeleton from "../components/PremiumSkeleton";
 import { declareAge, fetchMe, getSessionUser } from "../lib/auth";
 import { supabase } from "../../shared/lib/supabase";
 import { urls } from "../../shared/lib/urls";
+import styles from "../auth.module.css";
 
 export function VerifyAgeScreen() {
   const router = useRouter();
@@ -95,14 +96,14 @@ export function VerifyAgeScreen() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f8fafc]">
+      <main className={styles.loadingPage}>
         <PremiumSkeleton />
       </main>
     );
   }
 
   return (
-    <AuthShell image="Age.webp">
+    
       <AuthCard>
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-700">
           <ShieldCheck size={26} aria-hidden="true" />

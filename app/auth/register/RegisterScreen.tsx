@@ -70,14 +70,13 @@ export function RegisterScreen() {
   );
 
   return (
-    <AuthShell>
+    <AuthShell title="Crear cuenta">
       <div style={{ textAlign: "left", marginBottom: 8 }}>
         <Link href="/auth/login" className={styles.backRow} style={{ marginTop: 0 }}>
           <ArrowLeft size={18} />
         </Link>
       </div>
 
-      <img src="/favicon.ico" alt="" className={styles.logo} width={48} height={48} />
       <h1 className={styles.title}>Crea tu cuenta</h1>
       <p className={styles.subtitle}>Únete a Numination en unos segundos</p>
 
