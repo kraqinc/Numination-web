@@ -244,18 +244,6 @@ export function Landing() {
         </div>
       </header>
 
-<<<<<<< Updated upstream
-      <main id="inicio">
-        <section className={s.hero}>
-          <h1>Tu chat, tu código y tus proyectos en una sola app.</h1>
-          <p>IA para chatear y programar: chatea con IA y programa en el mismo lugar, sin cambiar de herramienta.</p>
-          <div className={s.actions}>
-            <DownloadButton />
-            <a href={registro} className={s.ghost}>
-              Crear cuenta
-            </a>
-          </div>
-=======
       <main>
         <section id="inicio" className={s.hero}>
           <div className={s.heroGrid}>
@@ -272,7 +260,6 @@ export function Landing() {
                 Conversas, organizas tus proyectos y editas código sin salir del
                 navegador.
               </p>
->>>>>>> Stashed changes
 
               {/* Botones organizados: primarios juntos, secundarios abajo */}
               <div className={s.ctaBlock}>

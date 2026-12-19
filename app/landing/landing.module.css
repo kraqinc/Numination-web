@@ -138,6 +138,10 @@
   gap: 40px;
   align-items: center;
 }
+
+.heroCopy {
+  min-width: 0;
+}
 .kicker {
   color: var(--soft);
   font-size: 0.95rem;
