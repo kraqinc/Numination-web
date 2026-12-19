@@ -1,0 +1,74 @@
+.projectsPage { width: min(100%, 1280px); margin: 0 auto; padding: 16px 24px 36px; }
+.toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.search {
+  display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0;
+  height: 37px; padding: 0 11px; border: 1px solid #353535; border-radius: 8px;
+  background: #1f1f1f; color: #929292;
+}
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #eee; font: inherit; font-size: 13px; }
+.search input::placeholder { color: #818181; }
+.search button { display: inline-flex; border: 0; background: transparent; color: #999; cursor: pointer; }
+.sortButton, .primaryButton, .secondaryButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 13px; border-radius: 8px; font: inherit;
+  font-size: 12px; font-weight: 550; cursor: pointer; white-space: nowrap;
+}
+.sortButton { border: 1px solid #373737; background: #202020; color: #dedede; }
+.sortButton:hover, .secondaryButton:hover { background: #2b2b2b; }
+.primaryButton { border: 1px solid #f0eee8; background: #f0eee8; color: #171717; }
+.primaryButton:hover { background: #fff; }
+.primaryButton:disabled { opacity: .5; cursor: not-allowed; }
+.secondaryButton { border: 1px solid #3a3a3a; background: #242424; color: #ddd; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.projectCard {
+  min-width: 0; min-height: 122px; padding: 17px 16px 14px; border: 1px solid #383838;
+  border-radius: 14px; background: #202020; color: #eee; text-align: left; cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.projectCard:hover { border-color: #555; background: #242424; transform: translateY(-1px); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.folderIcon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 8px; background: #2d2d2d; color: #d4d4d4; }
+.cardArrow { color: #707070; font-size: 15px; }
+.projectCard h2 { margin: 0 0 5px; color: #eee; font-size: 14px; font-weight: 620; }
+.projectCard p { margin: 0; overflow: hidden; color: #aaa; font-size: 12px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.cardMeta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px; color: #777; font-size: 11px; }
+.cardMeta span { display: inline-flex; align-items: center; gap: 5px; }
+.loading, .message { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 230px; color: #999; font-size: 13px; }
+.message { flex-direction: column; }
+.message button { border: 0; background: transparent; color: #ddd; text-decoration: underline; cursor: pointer; }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 360px; padding: 26px; text-align: center; }
+.emptyIcon { display: grid; width: 50px; height: 50px; place-items: center; margin-bottom: 16px; border: 1px solid #3a3a3a; border-radius: 14px; background: #242424; color: #aaa; }
+.empty h2 { margin: 0; color: #ededed; font-size: 17px; font-weight: 620; }
+.empty p { max-width: 440px; margin: 9px 0 19px; color: #999; font-size: 12px; line-height: 1.6; }
+.modalBackdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 22px; background: #000a; backdrop-filter: blur(8px); }
+.modal { display: flex; flex-direction: column; width: min(100%, 635px); max-height: min(88dvh, 720px); overflow: hidden; border: 1px solid #3a3a3a; border-radius: 15px; background: #1e1e1e; color: #eee; box-shadow: 0 28px 90px #0009; }
+.modalHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 20px 21px 17px; border-bottom: 1px solid #343434; }
+.modalHeader h2 { margin: 0; font-size: 17px; font-weight: 620; }
+.modalHeader p { margin: 6px 0 0; color: #999; font-size: 11px; line-height: 1.5; }
+.closeButton { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 1px solid #393939; border-radius: 8px; background: #242424; color: #aaa; cursor: pointer; }
+.modalBody { display: flex; flex-direction: column; gap: 15px; overflow: auto; padding: 19px 21px; }
+.fieldLabel { display: flex; flex-direction: column; gap: 7px; color: #eee; font-size: 11px; font-weight: 550; }
+.fieldLabel input, .fieldLabel textarea { width: 100%; min-width: 0; border: 1px solid #383838; border-radius: 8px; outline: 0; background: #171717; color: #eee; padding: 9px 11px; font: inherit; font-size: 12px; resize: vertical; }
+.fieldLabel input { height: 36px; }
+.fieldLabel input:focus, .fieldLabel textarea:focus { border-color: #707070; }
+.fieldLabel input::placeholder, .fieldLabel textarea::placeholder { color: #777; }
+.dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 102px; padding: 15px; border: 1px dashed #494949; border-radius: 9px; background: #1a1a1a; color: #d5d5d5; text-align: center; cursor: pointer; }
+.dropzone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dropzone strong { font-size: 11px; font-weight: 550; }
+.dropzone small { color: #888; font-size: 10px; overflow-wrap: anywhere; }
+.uploadGlyph { color: #aaa; font-size: 18px; }
+.helper { margin: -5px 0 0; color: #777; font-size: 10px; line-height: 1.45; }
+.error { margin: 0; color: #ff9a9a; font-size: 11px; }
+.modalFooter { display: flex; justify-content: space-between; gap: 10px; padding: 14px 21px 17px; border-top: 1px solid #343434; }
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .projectsPage { padding: 14px 13px 26px; }
+  .toolbar { gap: 8px; }
+  .grid { grid-template-columns: 1fr; }
+  .modalBackdrop { padding: 10px; }
+  .modalHeader, .modalBody, .modalFooter { padding-left: 15px; padding-right: 15px; }
+}
+@media (max-width: 420px) {
+  .sortButton { padding: 0 8px; font-size: 11px; }
+}

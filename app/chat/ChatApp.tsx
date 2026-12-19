@@ -1,22 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Menu,
-  Plus,
-  Folder,
-  Code2,
-  Paperclip,
-  Plug,
-  Bell,
-  Coins,
-  Send,
-  LogOut,
-  Loader2,
-} from "lucide-react";
-import { supabase } from "../shared/lib/supabase";
+import { Loader2, Send } from "lucide-react";
+import { WorkspaceShell } from "@/app/workspace/WorkspaceShell";
+import { supabase } from "@/app/shared/lib/supabase";
 import {
   createChat,
   listChats,
@@ -28,50 +16,42 @@ import {
 import styles from "./chat.module.css";
 
 const SUGGESTIONS = [
-  { title: "Resumir un texto", desc: "Extrae las ideas clave" },
-  { title: "Planear mi semana", desc: "Organiza tus prioridades" },
-  { title: "Darme ideas", desc: "Empieza con una idea nueva" },
+  "Resumir un texto",
+  "Planear mi semana",
+  "Darme ideas",
 ];
 
 export function ChatApp() {
   const router = useRouter();
   const [ready, setReady] = useState(false);
-  const [email, setEmail] = useState<string | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [chats, setChats] = useState<ChatSummary[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [loadingChats, setLoadingChats] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let alive = true;
     supabase.auth.getSession().then(({ data }) => {
+      if (!alive) return;
       if (!data.session) {
         router.replace("/auth/login?next=/chat");
         return;
       }
-      setEmail(data.session.user.email ?? null);
       setReady(true);
     });
+    return () => { alive = false; };
   }, [router]);
 
   const refreshChats = useCallback(async () => {
-    setLoadingChats(true);
     try {
-      const list = await listChats();
-      setChats(list);
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : "Error cargando chats";
-      if (msg === "UNAUTHENTICATED") {
-        router.replace("/auth/login?next=/chat");
-        return;
-      }
-      setError(msg);
-    } finally {
-      setLoadingChats(false);
+      setChats(await listChats());
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : "";
+      if (message === "UNAUTHENTICATED") router.replace("/auth/login?next=/chat");
+      else setError(message || "No se pudieron cargar los chats.");
     }
   }, [router]);
 
@@ -79,245 +59,143 @@ export function ChatApp() {
     if (ready) void refreshChats();
   }, [ready, refreshChats]);
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, sending]);
-
-  async function openChat(id: string) {
+  const openChat = useCallback(async (id: string) => {
     setActiveId(id);
-    setSidebarOpen(false);
     setError("");
     try {
       setMessages(await listMessages(id));
-    } catch (e) {
+    } catch (cause) {
       setMessages([]);
-      setError(e instanceof Error ? e.message : "No se pudieron cargar mensajes");
+      setError(cause instanceof Error ? cause.message : "No se pudieron cargar los mensajes.");
     }
-  }
+  }, []);
 
-  async function onNewChat() {
+  useEffect(() => {
+    if (!ready || typeof window === "undefined") return;
+    const requested = new URLSearchParams(window.location.search).get("chat");
+    if (requested && requested !== activeId) void openChat(requested);
+  }, [ready, activeId, openChat]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending]);
+
+  function newChat() {
     setActiveId(null);
     setMessages([]);
+    setInput("");
     setError("");
-    setSidebarOpen(false);
+    router.replace("/chat");
   }
 
   async function onSend(text?: string) {
     const content = (text ?? input).trim();
     if (!content || sending) return;
-
     setSending(true);
     setError("");
     setInput("");
-
-    // Optimistic UI: no salir de la pantalla
-    setMessages((prev) => [
-      ...prev,
-      { id: `tmp-user-${Date.now()}`, role: "user", content },
+    setMessages((previous) => [
+      ...previous,
+      { id: "tmp-user-" + Date.now(), role: "user", content },
     ]);
 
     try {
       const { data } = await supabase.auth.getSession();
       if (!data.session) {
         setError("Tu sesión expiró. Vuelve a iniciar sesión.");
-        setSending(false);
         return;
       }
-
       let chatId = activeId;
       if (!chatId) {
         const chat = await createChat(content.slice(0, 60));
         chatId = chat.id;
         setActiveId(chatId);
-        setChats((prev) => [chat, ...prev]);
+        setChats((previous) => [chat, ...previous]);
       }
-
-      const res = await sendMessage(chatId, content);
-      if (res.messages) {
-        setMessages(res.messages);
-      } else {
-        const msgs = await listMessages(chatId);
-        setMessages(msgs);
-      }
+      const response = await sendMessage(chatId, content);
+      setMessages(response.messages ?? await listMessages(chatId));
       void refreshChats();
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : "No se pudo enviar";
-      if (msg === "UNAUTHENTICATED") {
-        setError("Tu sesión expiró. Vuelve a iniciar sesión.");
-      } else {
-        setError(msg);
-      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo enviar el mensaje.");
     } finally {
       setSending(false);
     }
   }
 
-  async function logout() {
-    await supabase.auth.signOut();
-    router.replace("/auth/login");
-  }
-
-  if (!ready) {
-    return (
-      <div className={styles.page} style={{ alignItems: "center", justifyContent: "center" }}>
-        <Loader2 className="animate-spin" />
-      </div>
-    );
-  }
-
   const showHero = messages.length === 0 && !sending;
 
   return (
-    <div className={styles.page}>
-      {sidebarOpen && (
-        <div className={styles.backdrop} onClick={() => setSidebarOpen(false)} />
-      )}
-
-      <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}>
-        <div className={styles.sidebarHead}>
-          <Link href="/" className={styles.brand}>
-            Numination
-          </Link>
-        </div>
-
-        <button type="button" className={styles.newChat} onClick={onNewChat}>
-          <Plus size={16} /> Nuevo chat
-        </button>
-
-        <nav className={styles.nav}>
-          <Link href="/chat"><Folder size={16} /> Proyectos</Link>
-          <Link href="/coder"><Code2 size={16} /> Coder</Link>
-          <Link href="/chat"><Plug size={16} /> Conectores</Link>
-          <Link href="/chat"><Bell size={16} /> Notificaciones</Link>
-          <Link href="/chat">
-            <Coins size={16} /> Créditos
-            <span className={styles.credits}>—</span>
-          </Link>
-        </nav>
-
-        <div className={styles.sectionLabel}>Chats</div>
-        <div className={styles.chatList}>
-          {loadingChats && <p className={styles.emptyHint}>Cargando…</p>}
-          {!loadingChats && chats.length === 0 && (
-            <p className={styles.emptyHint}>Aún no hay conversaciones</p>
-          )}
-          {chats.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`${styles.chatItem} ${c.id === activeId ? styles.chatItemActive : ""}`}
-              onClick={() => openChat(c.id)}
-            >
-              {c.title || "Sin título"}
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.userBox}>
-          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{email}</span>
-          <button type="button" className={styles.menuBtn} onClick={logout} title="Salir">
-            <LogOut size={16} />
-          </button>
-        </div>
-      </aside>
-
-      <section className={styles.main}>
-        <div className={styles.topbar}>
-          <button
-            type="button"
-            className={`${styles.menuBtn} ${styles.desktopHide}`}
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Menú"
-          >
-            <Menu size={20} />
-          </button>
-          <div className={styles.workspaceLabel}>
-            <span>Numination</span>
-            <span className={styles.workspaceDivider} />
-            <span className={styles.assistantLabel}>Asistente AI</span>
-          </div>
-          <button type="button" className={styles.topbarNewChat} onClick={onNewChat}>
-            <Plus size={15} />
-            <span>Nuevo chat</span>
-          </button>
-        </div>
-
-        <div className={styles.content}>
-          {error && (
-            <p className={styles.emptyHint} style={{ color: "#b91c1c" }}>
-              {error}{" "}
-              {error.includes("sesión") && (
-                <Link href="/auth/login?next=/chat" style={{ color: "var(--accent)" }}>
-                  Iniciar sesión
-                </Link>
-              )}
-            </p>
-          )}
-
+    <WorkspaceShell active="chat">
+      <div className={styles.chatScreen}>
+        <div className={styles.chatBody}>
+          {error ? <p className={styles.error} role="alert">{error}</p> : null}
           {showHero ? (
-            <>
-              <div className={styles.logoMark}>N</div>
-              <h1 className={styles.heroTitle}>¿Qué vamos a resolver hoy?</h1>
-              <p className={styles.heroSub}>
-                Escribe una pregunta o empieza con una de estas ideas rápidas.
-              </p>
-              <div className={styles.chips}>
-                {SUGGESTIONS.map((s) => (
-                  <button
-                    key={s.title}
-                    type="button"
-                    className={styles.chip}
-                    onClick={() => void onSend(s.title)}
-                  >
-                    <strong>{s.title}</strong>
-                    <span>{s.desc}</span>
+            <div className={styles.hero}>
+              <h1>Listo cuando quieras.</h1>
+              <form className={styles.composer} onSubmit={(event) => { event.preventDefault(); void onSend(); }}>
+                <span className={styles.composerPlus} aria-hidden="true">+</span>
+                <textarea
+                  rows={1}
+                  placeholder="Mensaje para Numination"
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && !event.shiftKey) {
+                      event.preventDefault();
+                      void onSend();
+                    }
+                  }}
+                  aria-label="Mensaje para Numination"
+                />
+                <button type="submit" className={styles.send} disabled={!input.trim() || sending} aria-label="Enviar mensaje">
+                  {sending ? <Loader2 size={17} className={styles.spin} /> : <Send size={17} />}
+                </button>
+              </form>
+              <div className={styles.suggestions}>
+                {SUGGESTIONS.map((suggestion) => (
+                  <button key={suggestion} type="button" onClick={() => void onSend(suggestion)}>
+                    {suggestion}
                   </button>
                 ))}
               </div>
-            </>
+            </div>
           ) : (
-            <div className={styles.messages}>
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={m.role === "user" ? styles.msgUser : styles.msgAi}
-                >
-                  {m.content}
-                </div>
+            <div className={styles.conversation}>
+              {messages.map((message) => (
+                <article key={message.id} className={message.role === "user" ? styles.userMessage : styles.assistantMessage}>
+                  {message.content}
+                </article>
               ))}
-              {sending && <div className={styles.msgAi}>Pensando…</div>}
+              {sending ? <div className={styles.thinking}><span /> Numination está pensando…</div> : null}
               <div ref={bottomRef} />
             </div>
           )}
         </div>
 
-        <div className={styles.composerWrap}>
-          <div className={styles.composer}>
-            <textarea
-              rows={1}
-              placeholder="Escribe tu mensaje…"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  void onSend();
-                }
-              }}
-            />
-            <button
-              type="button"
-              className={styles.send}
-              disabled={sending || !input.trim()}
-              onClick={() => void onSend()}
-              aria-label="Enviar"
-            >
-              {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
-            </button>
+        {!showHero ? (
+          <div className={styles.composerDock}>
+            <form className={styles.composer} onSubmit={(event) => { event.preventDefault(); void onSend(); }}>
+              <span className={styles.composerPlus} aria-hidden="true">+</span>
+              <textarea
+                rows={1}
+                placeholder="Mensaje para Numination"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    void onSend();
+                  }
+                }}
+                aria-label="Mensaje para Numination"
+              />
+              <button type="submit" className={styles.send} disabled={!input.trim() || sending} aria-label="Enviar mensaje">
+                {sending ? <Loader2 size={17} className={styles.spin} /> : <Send size={17} />}
+              </button>
+            </form>
           </div>
-          <p className={styles.hint}>Enter para enviar · Shift + Enter salto de línea</p>
-        </div>
-      </section>
-    </div>
+        ) : null}
+      </div>
+    </WorkspaceShell>
   );
 }
