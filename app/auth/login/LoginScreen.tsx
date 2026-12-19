@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Mail, Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { Loader2, Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -18,16 +18,13 @@ import { supabase } from "../../shared/lib/supabase";
 import { urls } from "../../shared/lib/urls";
 import styles from "../auth.module.css";
 
-type Step = "options" | "email" | "password";
+type Step = "options" | "password";
 
-function mensajeErrorOAuth(codigo: string | null): string {
-  switch (codigo) {
-    case "sin_codigo":
-      return "No se recibió el código de acceso. Intenta de nuevo.";
-    case "proveedor_rechazado":
-      return "El inicio de sesión fue cancelado o no autorizado.";
-    default:
-      return "No se pudo completar el inicio de sesión. Intenta de nuevo.";
+function oauthErrorMessage(code: string | null): string {
+  switch (code) {
+    case "sin_codigo": return "No se recibió el código de acceso. Intenta de nuevo.";
+    case "proveedor_rechazado": return "El inicio de sesión fue cancelado o no autorizado.";
+    default: return "No se pudo completar el inicio de sesión. Intenta de nuevo.";
   }
 }
 
@@ -43,14 +40,14 @@ export function LoginScreen() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const codigo = params.get("error");
-    if (codigo) {
-      setError(mensajeErrorOAuth(codigo));
+    const code = params.get("error");
+    if (code) {
+      setError(oauthErrorMessage(code));
       window.history.replaceState(null, "", window.location.pathname);
     }
   }, []);
 
-  const destinoTrasLogin = useCallback(() => {
+  const destinationAfterLogin = useCallback(() => {
     const params = new URLSearchParams(window.location.search);
     return sanitizeNext(params.get("next"), urls.chat);
   }, []);
@@ -70,8 +67,8 @@ export function LoginScreen() {
     }
   }, []);
 
-  async function onEmailContinue(e: FormEvent) {
-    e.preventDefault();
+  function onEmailContinue(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
     if (!EMAIL_RE.test(email.trim())) {
       setError("Ingresa un correo electrónico válido.");
@@ -80,8 +77,8 @@ export function LoginScreen() {
     setStep("password");
   }
 
-  async function onPasswordContinue(e: FormEvent) {
-    e.preventDefault();
+  async function onPasswordContinue(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
     if (!password) {
       setError("Ingresa tu contraseña.");
@@ -94,21 +91,12 @@ export function LoginScreen() {
         password,
       });
       if (signError) throw signError;
-
       await reportLoginEvent("email");
       const profile = await fetchMe();
-      if (profile && profile.user.ageVerified !== true) {
-        router.replace("/auth/verify-age");
-      } else {
-        router.replace(destinoTrasLogin());
-      }
+      router.replace(profile && profile.user.ageVerified !== true ? "/auth/verify-age" : destinationAfterLogin());
       router.refresh();
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "No pudimos iniciar sesión. Inténtalo de nuevo.",
-      );
+      setError(cause instanceof Error ? cause.message : "No pudimos iniciar sesión. Inténtalo de nuevo.");
     } finally {
       setIsLoading(false);
     }
@@ -138,141 +126,74 @@ export function LoginScreen() {
 
   return (
     <AuthShell image="Login.webp" title="Inicio de sesión">
-      {step === "options" && (
+      {step === "options" ? (
         <>
-          <h1 className={styles.title}>Inicia sesión en Numination</h1>
-          <p className={styles.subtitle}>Elige cómo quieres continuar</p>
-          {error && <p className={styles.error}>{error}</p>}
+          <h1 className={styles.title}>¿Qué vas a crear hoy?</h1>
+          <p className={styles.subtitle}>Inicia sesión para volver a tu espacio de trabajo.</p>
+          {error ? <p className={styles.error} role="alert">{error}</p> : null}
           <div className={styles.stack}>
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              disabled={isLoading}
-              onClick={() => handleOAuth("google")}
-            >
-              {isLoading ? <Loader2 size={18} className={styles.spin} /> : <GoogleIcon />}
+            <button type="button" className={styles.btnSecondary} disabled={isLoading} onClick={() => void handleOAuth("google")}>
+              {isLoading ? <Loader2 size={17} className={styles.spin} /> : <GoogleIcon />}
               Continuar con Google
             </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              disabled={isLoading}
-              onClick={() => handleOAuth("github")}
-            >
-              <GithubIcon />
-              Continuar con GitHub
-            </button>
-            <button
-              type="button"
-              className={styles.btnSecondary}
-              disabled={isLoading}
-              onClick={() => {
-                setError("");
-                setStep("email");
-              }}
-            >
-              <Mail size={18} />
-              Usar correo electrónico
+            <button type="button" className={styles.btnSecondary} disabled={isLoading} onClick={() => void handleOAuth("github")}>
+              <GithubIcon /> Continuar con GitHub
             </button>
           </div>
-        </>
-      )}
-
-      {step === "email" && (
-        <>
-          <h1 className={styles.title}>Inicia sesión</h1>
-          <p className={styles.subtitle}>Elige cómo quieres continuar</p>
-          {error && <p className={styles.error}>{error}</p>}
+          <div className={styles.divider}>o</div>
           <form onSubmit={onEmailContinue} className={styles.stack} noValidate>
             <label className={styles.field}>
-              <Mail size={18} className={styles.fieldIcon} />
               <input
                 type="email"
                 autoComplete="email"
-                placeholder="Correo electrónico"
+                placeholder="Introduce tu correo electrónico"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
                 autoFocus
+                aria-label="Correo electrónico"
               />
             </label>
-            <button type="submit" className={styles.btnPrimary} disabled={isLoading}>
-              Continuar
-            </button>
+            <button type="submit" className={styles.btnPrimary}>Continuar con correo electrónico</button>
           </form>
-          <button
-            type="button"
-            className={styles.linkMuted}
-            style={{ marginTop: 16 }}
-            onClick={() => {
-              setError("");
-              setStep("options");
-            }}
-          >
-            Otras opciones de inicio de sesión
-          </button>
         </>
-      )}
-
-      {step === "password" && (
+      ) : (
         <>
           <h1 className={styles.title}>Te damos la bienvenida</h1>
           <p className={styles.emailHint}>{email}</p>
-          {error && <p className={styles.error}>{error}</p>}
-          {status && <p className={styles.success}>{status}</p>}
+          {error ? <p className={styles.error} role="alert">{error}</p> : null}
+          {status ? <p className={styles.success} role="status">{status}</p> : null}
           <form onSubmit={onPasswordContinue} className={styles.stack} noValidate>
             <label className={styles.field}>
-              <Lock size={18} className={styles.fieldIcon} />
+              <Lock size={17} className={styles.fieldIcon} />
               <input
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 placeholder="Contraseña"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
                 autoFocus
               />
-              <button
-                type="button"
-                className={styles.eyeBtn}
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              <button type="button" className={styles.eyeBtn} onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}>
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </label>
             <button type="submit" className={styles.btnPrimary} disabled={isLoading}>
-              {isLoading ? <Loader2 size={18} className={styles.spin} /> : null}
-              Continuar
+              {isLoading ? <Loader2 size={17} className={styles.spin} /> : null}
+              Iniciar sesión
             </button>
           </form>
-          <button
-            type="button"
-            className={styles.backRow}
-            onClick={() => {
-              setPassword("");
-              setError("");
-              setStatus("");
-              setStep("email");
-            }}
-          >
-            <ArrowLeft size={16} /> Usar otro correo
+          <button type="button" className={styles.linkMuted} onClick={() => void requestPasswordReset()}>¿Olvidaste tu contraseña?</button>
+          <button type="button" className={styles.backRow} onClick={() => { setPassword(""); setError(""); setStatus(""); setStep("options"); }}>
+            <ArrowLeft size={15} /> Usar otro correo
           </button>
-          <div style={{ marginTop: 12 }}>
-            <button type="button" className={styles.linkMuted} onClick={requestPasswordReset}>
-              ¿Olvidaste tu contraseña?
-            </button>
-          </div>
         </>
       )}
-
       <p className={styles.footer}>
-        ¿No tienes una cuenta?{" "}
-        <Link href="/auth/register" className={styles.link}>
-          Regístrate
-        </Link>
+        ¿Primera vez en Numination?{" "}
+        <Link href="/auth/register" className={styles.link}>Crea una cuenta</Link>
       </p>
       <p className={styles.legal}>
-        Al continuar, aceptas los{" "}
-        <Link href="/legal/terms">Términos de uso</Link> y la{" "}
+        Al continuar, aceptas los <Link href="/legal/terms">Términos de uso</Link> y la{" "}
         <Link href="/legal/privacy">Política de privacidad</Link> de Numination.
       </p>
     </AuthShell>

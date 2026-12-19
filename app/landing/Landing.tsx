@@ -3,6 +3,7 @@ import s from "./landing.module.css";
 import { DownloadButton } from "./components/DownloadButton";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { FaTiktok, FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { MessageSquareText, FolderOpen, BrainCircuit, EyeOff, Code2, GitBranch, FileText } from "lucide-react";
 
 const funciones = [
   {
@@ -310,15 +311,54 @@ export function Landing() {
             </p>
           </div>
           <div className={s.featureGrid}>
-            {funciones.map((f) => (
-              <article key={f.t} className={s.featureCard}>
-                <div className={s.featureIcon} aria-hidden>
-                  ◆
-                </div>
-                <h3>{f.t}</h3>
-                <p>{f.d}</p>
-              </article>
-            ))}
+            {funciones.map((f, index) => {
+              const FeatureIcon = [
+                MessageSquareText,
+                FolderOpen,
+                BrainCircuit,
+                EyeOff,
+                Code2,
+                GitBranch,
+              ][index];
+              const layout = index === 0 ? s.featureLarge : index === 1 || index === 5 ? s.featureMedium : s.featureSmall;
+              return (
+                <article key={f.t} className={s.featureCard + " " + layout}>
+                  <div className={s.featureCardHead}>
+                    <span className={s.featureIcon}><FeatureIcon size={19} strokeWidth={1.8} /></span>
+                    <span className={s.featureIndex}>0{index + 1}</span>
+                  </div>
+                  <div className={s.featureCopy}>
+                    <h3>{f.t}</h3>
+                    <p>{f.d}</p>
+                  </div>
+                  <div className={s.featureVisual} aria-hidden="true">
+                    {index === 0 ? (
+                      <div className={s.chatVisual}>
+                        <div className={s.visualTop}><i /><i /><i /><span>Numination Chat</span></div>
+                        <div className={s.visualConversation}>
+                          <div className={s.visualUser}>Ayúdame a organizar esta idea.</div>
+                          <div className={s.visualAssistant}><b>Numination</b><span>Podemos convertirla en un plan claro, paso a paso.</span><div className={s.visualTyping}><i /><i /><i /></div></div>
+                        </div>
+                      </div>
+                    ) : index === 1 ? (
+                      <div className={s.projectVisual}>
+                        <div><FolderOpen size={16} /><span>Rediseño web Numination</span><b>06</b></div>
+                        <div><FileText size={14} /><span>Requisitos.md</span></div>
+                        <div><FileText size={14} /><span>Roadmap.md</span></div>
+                      </div>
+                    ) : index === 2 ? (
+                      <div className={s.memoryVisual}><span>Preferencias</span><b>Contexto activo</b><i>Decisiones del proyecto</i><i>Estilo de respuesta</i></div>
+                    ) : index === 3 ? (
+                      <div className={s.incognitoVisual}><span><EyeOff size={17} /></span><b>Modo incógnito</b><i>Sesión privada</i></div>
+                    ) : index === 4 ? (
+                      <div className={s.codeVisual}><span>PlanCard.tsx</span><i><b>01</b> const plan = await build();</i><i><b>02</b> return plan.preview;</i><i><b>03</b> <em>✓</em> 0 errores</i></div>
+                    ) : (
+                      <div className={s.coderVisual}><div><span>Chat</span><b>Planifica el cambio</b><i>Entiende el contexto</i></div><div><span>Code</span><b>Editor activo</b><i>Archivos del proyecto</i></div></div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
