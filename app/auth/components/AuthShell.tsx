@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import styles from "../auth.module.css";
 
-type AuthShellProps = { children: ReactNode; image?: string; title?: string };
+type AuthShellProps = { children: ReactNode; image?: string; title?: string; wide?: boolean };
 
-export function AuthShell({ children, image, title = "Numination" }: AuthShellProps) {
+export function AuthShell({ children, image, title = "Numination", wide = false }: AuthShellProps) {
   const imageSrc = image ? (image.startsWith("/") ? image : "/assets/img/" + image) : null;
   return (
-    <main className={[styles.page, imageSrc ? styles.withImage : styles.centered].join(" ")}>
+    <main className={[styles.page, imageSrc ? styles.withImage : styles.centered, wide ? styles.wide : ""].join(" ")}>
       {imageSrc ? (
         <header className={styles.topbar}>
           <a href="/" className={styles.topBrand} aria-label="Numination, inicio">Numination</a>

@@ -249,3 +249,18 @@
   .showcaseCaption { bottom: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .btnPrimary, .btnSecondary, .field { transition: none; } .spin { animation: none; } }
+
+
+/* Proporciones de los formularios según las pantallas de referencia */
+.withImage .card { max-width: 430px; }
+.withImage .card > .stack,
+.withImage .card > form,
+.withImage .card > .divider { width: min(100%, 270px); margin-right: auto; margin-left: auto; }
+.centered .card { max-width: 390px; }
+.wide .card { max-width: min(100%, 760px); }
+.wide .authCard { max-width: 440px; }
+.page :global(button[class*="bg-[#192944]"]),
+.page :global(a[class*="bg-[#192944]"]) {
+  background: #f2f0ea !important;
+  color: #171717 !important;
+}

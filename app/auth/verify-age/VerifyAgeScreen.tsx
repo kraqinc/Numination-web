@@ -84,7 +84,7 @@ export function VerifyAgeScreen() {
   if (loading) return <main className={styles.loadingPage}><PremiumSkeleton /></main>;
 
   return (
-    <AuthShell title="Antes de empezar">
+    <AuthShell title="Antes de empezar" wide>
       <h1 className={styles.displayTitle}>Antes de empezar</h1>
       <p className={styles.displaySubtitle}>Confirma este requisito para continuar a tu cuenta</p>
       <AuthCard>
