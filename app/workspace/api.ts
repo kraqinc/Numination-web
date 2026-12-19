@@ -32,10 +32,10 @@ export async function listProjects(): Promise<WorkspaceProject[]> {
   const data = await apiFetch<{ projects?: WorkspaceProject[] }>("/projects");
   return Array.isArray(data.projects) ? data.projects : [];
 }
-export async function createProject(name: string): Promise<WorkspaceProject> {
+export async function createProject(name: string, description?: string): Promise<WorkspaceProject> {
   const data = await apiFetch<{ project?: WorkspaceProject }>("/projects", {
     method: "POST",
-    body: JSON.stringify({ name }),
+    body: JSON.stringify({ name, description: description?.trim() || "" }),
   });
   if (!data.project?.id) throw new Error("El servidor no devolvió el proyecto creado.");
   return data.project;
@@ -80,6 +80,10 @@ export type BillingPlan = {
   priceCop: number;
   priceLabel: string;
   bestValue: boolean;
+  tier?: "PRO" | "ULTIMATE";
+  priceUsd?: string;
+  period?: "monthly";
+  tierDurationDays?: number;
 };
 export async function listBillingPlans(): Promise<{ plans: BillingPlan[]; paypalEnabled: boolean }> {
   const data = await apiFetch<{ plans?: BillingPlan[]; methods?: { paypal?: boolean } }>("/payments/plans");
