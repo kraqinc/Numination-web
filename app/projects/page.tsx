@@ -28,8 +28,6 @@ export default function ProjectsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [instructions, setInstructions] = useState("");
-  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [creating, setCreating] = useState(false);
 
   async function load() {
@@ -62,12 +60,10 @@ export default function ProjectsPage() {
     setCreating(true);
     setError("");
     try {
-      const project = await createProject(name.trim());
+      const project = await createProject(name.trim(), description);
       setModalOpen(false);
       setName("");
       setDescription("");
-      setInstructions("");
-      setSelectedFiles([]);
       router.push("/coder?project=" + encodeURIComponent(project.id));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No se pudo crear el proyecto.");
@@ -114,7 +110,7 @@ export default function ProjectsPage() {
                 <p>{project.description || "Espacio de trabajo y contexto de proyecto."}</p>
                 <div className={styles.cardMeta}>
                   <span><Clock3 size={13} /> {relativeUpdated(project.updated_at || project.created_at)}</span>
-                  <span><FileText size={13} /> {typeof (project as WorkspaceProject & { file_count?: number }).file_count === "number" ? (project as WorkspaceProject & { file_count?: number }).file_count : 0} archivos</span>
+                  <span><FileText size={13} /> {typeof (project as WorkspaceProject & { file_count?: number }).file_count === "number" ? (project as WorkspaceProject & { file_count?: number }).file_count + " archivos" : "Archivos en el espacio"</span>
                 </div>
               </button>
             ))}
@@ -146,19 +142,7 @@ export default function ProjectsPage() {
               <label className={styles.fieldLabel}>Descripción (opcional)
                 <input value={description} onChange={(event) => setDescription(event.target.value)} placeholder="¿De qué trata este proyecto?" maxLength={180} />
               </label>
-              <label className={styles.fieldLabel}>Instrucciones del proyecto
-                <textarea value={instructions} onChange={(event) => setInstructions(event.target.value)} placeholder="Define el tono, reglas, stack técnico o formato que Numination debe seguir siempre en este proyecto..." rows={4} />
-              </label>
-              <div className={styles.fieldLabel}>Conocimiento y archivos
-                <label className={styles.dropzone}>
-                  <input type="file" multiple onChange={(event) => setSelectedFiles(Array.from(event.target.files || []).map((file) => file.name))} />
-                  <span className={styles.uploadGlyph}>↑　⌁　▤</span>
-                  <strong>Arrastra archivos aquí o haz clic para subir</strong>
-                  <small>PDF, código, Markdown, CSV o documentos de referencia</small>
-                  {selectedFiles.length ? <small>{selectedFiles.join(" · ")}</small> : null}
-                </label>
-              </div>
-              <p className={styles.helper}>La creación web guarda el nombre del proyecto. Los campos de contexto y archivos se activan cuando el importador web esté conectado.</p>
+              <p className={styles.helper}>El nombre y la descripción se guardan en tu proyecto. Puedes añadir instrucciones y archivos desde el espacio de trabajo del proyecto.</p>
               {error ? <p className={styles.error} role="alert">{error}</p> : null}
             </div>
             <footer className={styles.modalFooter}>
