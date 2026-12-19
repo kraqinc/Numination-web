@@ -1,0 +1,46 @@
+.notificationsPage { width: min(100%, 1260px); margin: 0 auto; padding: 18px 24px 34px; }
+.markAll {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 33px; padding: 0 11px; border: 1px solid #363636; border-radius: 8px;
+  background: #222; color: #dedede; font: inherit; font-size: 11px; cursor: pointer;
+}
+.markAll:hover:not(:disabled) { background: #2a2a2a; }
+.markAll:disabled { opacity: .45; cursor: not-allowed; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.filter, .filterActive {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 14px;
+  border: 1px solid #3b3b3b; border-radius: 22px; background: transparent; color: #bdbdbd;
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.filter:hover { background: #292929; color: #eee; }
+.filterActive { border-color: #efeee9; background: #efeee9; color: #181818; }
+.filter span { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 50%; background: #373737; color: #ddd; font-size: 10px; }
+.list { display: flex; flex-direction: column; gap: 13px; }
+.notification {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 77px;
+  padding: 14px 17px; border: 1px solid #383838; border-radius: 13px; background: #202020;
+  color: #eee; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.notification:hover { border-color: #555; background: #242424; }
+.iconWrap { display: grid; flex: 0 0 25px; width: 25px; height: 25px; place-items: center; color: #a3a3a3; }
+.copy { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.copy strong { color: #ededed; font-size: 13px; font-weight: 620; line-height: 1.35; }
+.copy span { color: #aaa; font-size: 12px; line-height: 1.45; }
+.meta { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; padding-left: 12px; color: #858585; font-size: 11px; }
+.meta i { width: 7px; height: 7px; border-radius: 50%; background: #68a6ff; box-shadow: 0 0 0 3px #68a6ff20; }
+.loading, .error { display: flex; min-height: 230px; align-items: center; justify-content: center; gap: 10px; color: #999; font-size: 12px; }
+.error { flex-direction: column; color: #ffb0b0; }
+.error button { border: 0; background: transparent; color: #eee; text-decoration: underline; cursor: pointer; }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: #eee; text-align: center; }
+.empty span { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 15px; border: 1px solid #3a3a3a; border-radius: 14px; background: #242424; color: #aaa; }
+.empty strong { font-size: 14px; font-weight: 600; }
+.empty p { margin: 7px 0 0; color: #8e8e8e; font-size: 11px; }
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .notificationsPage { padding: 15px 12px 28px; }
+  .notification { align-items: flex-start; padding: 12px; }
+  .meta { flex-direction: column; align-items: flex-end; gap: 7px; padding-left: 2px; }
+  .copy strong { font-size: 12px; }
+  .copy span { font-size: 11px; }
+}
