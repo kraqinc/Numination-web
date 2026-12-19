@@ -6,7 +6,7 @@ export type BadgeState = StatusState | "loading";
 const BADGE_LABELS: Record<BadgeState, string> = {
   operational: "Operativo",
   degraded: "Degradado",
-  unavailable: "No disponible",
+  outage: "No disponible",
   loading: "Actualizando…",
 };
 

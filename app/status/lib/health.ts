@@ -1,5 +1,12 @@
 export type StatusState = "operational" | "degraded" | "outage";
 
+export type HealthResult = {
+  state: StatusState;
+  latencyMs: number | null;
+  httpCode: number | null;
+  checkedAt: Date;
+};
+
 export type ServiceStatus = {
   id: string;
   name: string;

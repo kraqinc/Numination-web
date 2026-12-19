@@ -1,6 +1,6 @@
 import Image from "next/image";
 import supabaseLogo from "../../assets/supabase.webp";
-import type { HealthResult } from "../lib/health";
+import type { HealthResult, StatusState } from "../lib/health";
 import RefreshButton from "./RefreshButton";
 import StatusBadge, { type BadgeState } from "./StatusBadge";
 import styles from "../status.module.css";
@@ -12,9 +12,9 @@ const TIME_FORMAT = new Intl.DateTimeFormat("es-ES", {
   hour12: true,
 });
 
-const MESSAGES: Record<"degraded" | "unavailable", string> = {
+const MESSAGES: Partial<Record<StatusState, string>> = {
   degraded: "El servicio responde con lentitud.",
-  unavailable: "No fue posible contactar el endpoint.",
+  outage: "No fue posible contactar el endpoint.",
 };
 
 export default function StatusCard({
@@ -76,7 +76,7 @@ export default function StatusCard({
             </dd>
           </div>
         )}
-        {ready?.state === "unavailable" && (
+        {ready?.state === "outage" && (
           <div className={styles.row}>
             <dt className={styles.rowLabel}>Código HTTP</dt>
             <dd className={styles.rowValue}>

@@ -36,6 +36,7 @@ export function ChatApp() {
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const loadSequenceRef = useRef(0);
   const sendSequenceRef = useRef(0);
+  const ignoreChatQueryRef = useRef(false);
   const tempIdRef = useRef(0);
 
   useEffect(() => {
@@ -74,6 +75,7 @@ export function ChatApp() {
   }, []);
 
   const newChat = useCallback(() => {
+    ignoreChatQueryRef.current = true;
     loadSequenceRef.current += 1;
     sendSequenceRef.current += 1;
     setActiveId(null);
@@ -101,6 +103,7 @@ export function ChatApp() {
 
   useEffect(() => {
     if (!ready || typeof window === "undefined") return;
+    if (ignoreChatQueryRef.current) return;
     const requested = new URLSearchParams(window.location.search).get("chat");
     if (requested && requested !== activeId) {
       void openChat(requested);
@@ -192,6 +195,7 @@ export function ChatApp() {
       }
 
       if (job.status !== "completed") {
+        queueAccepted = false;
         throw new Error(job.error?.message || "No se pudo completar la respuesta.");
       }
 
