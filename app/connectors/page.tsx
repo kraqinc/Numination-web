@@ -6,8 +6,6 @@ import {
   Code2,
   Database,
   FileText,
-  Figma,
-  Github,
   Layers,
   Loader2,
   Search,
@@ -16,6 +14,7 @@ import {
   X,
   Check,
 } from "lucide-react";
+import { SiFigma, SiGithub } from "react-icons/si";
 import { WorkspaceShell } from "@/app/workspace/WorkspaceShell";
 import {
   disconnectIntegration,
@@ -29,9 +28,9 @@ type Category = "all" | "productivity" | "code" | "files";
 const providers = [
   { id: "google", name: "Google Workspace", desc: "Gmail, Drive y Google Calendar", category: "productivity" as Category, icon: Cloud, color: "#7da9ff" },
   { id: "microsoft", name: "Microsoft 365", desc: "Outlook, Calendar y OneDrive", category: "productivity" as Category, icon: Layers, color: "#6baeff" },
-  { id: "github", name: "GitHub", desc: "Repositorios, issues y pull requests", category: "code" as Category, icon: Github, color: "#ededed" },
+  { id: "github", name: "GitHub", desc: "Repositorios, issues y pull requests", category: "code" as Category, icon: SiGithub, color: "#ededed" },
   { id: "notion", name: "Notion", desc: "Páginas y documentos de Notion", category: "productivity" as Category, icon: FileText, color: "#ededed" },
-  { id: "figma", name: "Figma", desc: "Diseños, archivos y comentarios", category: "files" as Category, icon: Figma, color: "#e88a77" },
+  { id: "figma", name: "Figma", desc: "Diseños, archivos y comentarios", category: "files" as Category, icon: SiFigma, color: "#e88a77" },
   { id: "vercel", name: "Vercel", desc: "Proyectos y despliegues", category: "code" as Category, icon: Workflow, color: "#ededed" },
   { id: "supabase", name: "Supabase", desc: "Bases de datos, Auth y proyectos", category: "code" as Category, icon: Database, color: "#53c69a" },
   { id: "linear", name: "Linear", desc: "Tareas, incidencias y proyectos", category: "productivity" as Category, icon: Settings2, color: "#8888ed" },

@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 import type { Metadata } from "next";
 import { urls } from "@/app/shared/lib/urls";
 import s from "./downloads.module.css";
@@ -127,10 +126,3 @@ export default function DownloadsPage() {
     </>
   );
 }
-=======
-import { redirect } from "next/navigation";
-
-export default function DownloadsRedirect() {
-  redirect("/");
-}
->>>>>>> Stashed changes

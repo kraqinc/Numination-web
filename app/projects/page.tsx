@@ -110,7 +110,7 @@ export default function ProjectsPage() {
                 <p>{project.description || "Espacio de trabajo y contexto de proyecto."}</p>
                 <div className={styles.cardMeta}>
                   <span><Clock3 size={13} /> {relativeUpdated(project.updated_at || project.created_at)}</span>
-                  <span><FileText size={13} /> {typeof (project as WorkspaceProject & { file_count?: number }).file_count === "number" ? (project as WorkspaceProject & { file_count?: number }).file_count + " archivos" : "Archivos en el espacio"</span>
+                  <span><FileText size={13} /> {typeof (project as WorkspaceProject & { file_count?: number }).file_count === "number" ? (project as WorkspaceProject & { file_count?: number }).file_count + " archivos" : "Archivos en el espacio"}</span>
                 </div>
               </button>
             ))}
