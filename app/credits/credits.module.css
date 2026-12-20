@@ -1,0 +1,22 @@
+.page { display: flex; width: min(100%, 850px); flex-direction: column; gap: 15px; margin: 0 auto; padding: 26px 24px 36px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: #c5c5ca; font-size: 11px; text-decoration: none; }
+.balanceCard { display: flex; min-height: 290px; flex-direction: column; align-items: center; justify-content: center; padding: 25px; border: 1px solid #343434; border-radius: 22px; background: #171719; text-align: center; }
+.bolt { display: grid; width: 47px; height: 47px; place-items: center; border: 1px solid #343434; border-radius: 14px; background: #202022; color: #f3f0e9; }
+.balanceCard p { margin: 16px 0 8px; color: #929297; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.balance { color: #f5f5f7; font-size: clamp(34px, 7vw, 48px); font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.balanceCard > span:last-of-type { margin-top: 7px; color: #a1a1a6; font-size: 12px; }
+.error { max-width: 420px; color: #ffaaaa; font-size: 12px; }
+.refresh { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; padding: 7px 11px; border: 1px solid #343434; border-radius: 9px; background: #202022; color: #ccc; font-size: 10px; cursor: pointer; }
+.refresh:disabled { opacity: .5; cursor: wait; }
+.resetCard { display: flex; gap: 12px; padding: 17px; border: 1px solid #343434; border-radius: 16px; background: #171719; color: #f3f0e9; }
+.resetCard > svg { flex: 0 0 auto; margin-top: 2px; }
+.resetCard strong { color: #f5f5f7; font-size: 12px; }
+.resetCard p { margin: 7px 0; color: #a1a1a6; font-size: 11px; line-height: 1.5; }
+.resetCard b { color: #ddd; font-size: 11px; }
+.more { padding: 6px 1px; }
+.more h2 { margin: 0; color: #f5f5f7; font-size: 18px; }
+.more p { margin: 7px 0 14px; color: #929297; font-size: 12px; }
+.more a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid #f3f0e9; border-radius: 10px; background: #f3f0e9; color: #171717; font-size: 11px; font-weight: 700; text-decoration: none; }
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .page { padding: 17px 13px 28px; } .balanceCard { min-height: 270px; } }

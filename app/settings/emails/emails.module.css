@@ -1,0 +1,23 @@
+.page { width: min(100%, 900px); margin: 0 auto; padding: 22px 24px 36px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: #c5c5ca; font-size: 11px; text-decoration: none; }
+.intro { margin: 0 0 17px; color: #a1a1a6; font-size: 12px; line-height: 1.55; }
+.list { display: flex; flex-direction: column; gap: 11px; }
+.preference { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 16px; border: 1px solid #343434; border-radius: 15px; background: #171719; }
+.icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border: 1px solid #343434; border-radius: 11px; background: #202022; color: #d5d5da; }
+.copy { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; }
+.copy strong { color: #f5f5f7; font-size: 12px; font-weight: 650; }
+.copy small { color: #929297; font-size: 11px; line-height: 1.45; }
+.switchOn, .switchOff { position: relative; flex: 0 0 42px; width: 42px; height: 24px; border: 0; border-radius: 20px; cursor: pointer; }
+.switchOn { background: #f3f0e9; }
+.switchOff { background: #45454a; }
+.switchOn i, .switchOff i { position: absolute; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #171717; transition: left .16s ease; }
+.switchOn i { left: 22px; }
+.switchOff i { left: 4px; background: #eee; }
+.switchOn:disabled, .switchOff:disabled { opacity: .55; cursor: wait; }
+.note { margin: 15px 0 0; color: #85858b; font-size: 10px; line-height: 1.55; }
+.error { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffaaaa; font-size: 11px; }
+.error button { border: 1px solid #343434; border-radius: 8px; background: #202022; color: #ddd; padding: 6px 10px; cursor: pointer; }
+.loading { display: flex; min-height: 240px; align-items: center; justify-content: center; gap: 9px; color: #999; font-size: 12px; }
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .page { padding: 17px 13px 28px; } .preference { align-items: flex-start; gap: 10px; padding: 13px; } .icon { flex-basis: 34px; width: 34px; height: 34px; } .switchOn, .switchOff { margin-top: 5px; } }

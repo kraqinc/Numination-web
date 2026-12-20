@@ -342,3 +342,38 @@
   .pageHeader h1 { font-size: 17px; }
   .mobileChatHeader { padding-inline: 11px; }
 }
+
+
+/* Shell compartido para el modo claro elegido en Configuración */
+:global(html[data-theme="light"]) .workspace,
+:global(html[data-theme="light"]) .main,
+:global(html[data-theme="light"]) .mainContent {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+:global(html[data-theme="light"]) .sidebar {
+  border-right-color: #e5e5ea;
+  background: #fff;
+}
+:global(html[data-theme="light"]) .brand,
+:global(html[data-theme="light"]) .pageHeader h1,
+:global(html[data-theme="light"]) .mobileChatHeader {
+  color: #1d1d1f;
+}
+:global(html[data-theme="light"]) .pageHeader,
+:global(html[data-theme="light"]) .mobileChatHeader {
+  border-bottom-color: #e5e5ea;
+  background: #f5f5f7;
+}
+:global(html[data-theme="light"]) .navItem { color: #4b4b50; }
+:global(html[data-theme="light"]) .navItem:hover,
+:global(html[data-theme="light"]) .navItemActive {
+  background: #ececf0;
+  color: #1d1d1f;
+  box-shadow: none;
+}
+:global(html[data-theme="light"]) .recentLabel { color: #76767c; }
+:global(html[data-theme="light"]) .recentItem { color: #5f5f65; }
+:global(html[data-theme="light"]) .recentItemActive { background: #ececf0; color: #1d1d1f; }
+:global(html[data-theme="light"]) .profileArea { border-top-color: #e5e5ea; }
+:global(html[data-theme="light"]) .profileEmail { color: #6e6e73; }

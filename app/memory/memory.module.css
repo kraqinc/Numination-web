@@ -1,0 +1,35 @@
+.page { width: min(100%, 980px); margin: 0 auto; padding: 26px 24px 40px; color: #f4f4f4; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: #c5c5ca; font-size: 11px; text-decoration: none; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.heading p { margin: 0 0 8px; color: #85858b; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.heading h2 { margin: 0; color: #f5f5f7; font-size: 22px; font-weight: 650; letter-spacing: -.035em; }
+.heading span { display: block; max-width: 560px; margin-top: 8px; color: #a1a1a6; font-size: 12px; line-height: 1.5; }
+.heading > button, .empty button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid #f3f0e9; border-radius: 10px; background: #f3f0e9; color: #171717; font: inherit; font-size: 11px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.list { display: flex; flex-direction: column; gap: 11px; }
+.memory { padding: 17px; border: 1px solid #343434; border-radius: 15px; background: #171719; }
+.memory p { margin: 0 0 6px; color: #85858b; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.memory h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; color: #f5f5f7; font-size: 14px; font-weight: 650; }
+.memory h3 svg { color: #f3f0e9; }
+.memory > span { display: block; color: #a1a1a6; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { display: flex; min-height: 330px; flex-direction: column; align-items: center; justify-content: center; padding: 28px; border: 1px dashed #3b3b3b; border-radius: 16px; text-align: center; }
+.empty > span { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid #343434; border-radius: 15px; background: #171719; color: #d0d0d5; }
+.empty h3 { margin: 15px 0 0; color: #f5f5f7; font-size: 15px; }
+.empty p { max-width: 440px; margin: 7px 0 17px; color: #929297; font-size: 11px; line-height: 1.55; }
+.loading { display: flex; min-height: 240px; align-items: center; justify-content: center; gap: 8px; color: #999; font-size: 12px; }
+.error { color: #ffaaaa; font-size: 11px; }
+.backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: #000b; backdrop-filter: blur(8px); }
+.modal { display: flex; width: min(100%, 520px); max-height: 90dvh; flex-direction: column; gap: 15px; overflow: auto; padding: 20px; border: 1px solid #343434; border-radius: 17px; background: #171719; color: #f4f4f4; box-shadow: 0 24px 80px #0009; }
+.modal header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.modal header h2 { margin: 0; color: #f5f5f7; font-size: 16px; }
+.modal header p { margin: 5px 0 0; color: #929297; font-size: 11px; }
+.modal header button { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #343434; border-radius: 8px; background: #202022; color: #aaa; cursor: pointer; }
+.modal label { display: flex; flex-direction: column; gap: 7px; color: #e9e9ed; font-size: 11px; font-weight: 600; }
+.modal input, .modal textarea { width: 100%; padding: 11px; border: 1px solid #343434; border-radius: 9px; outline: 0; background: #101010; color: #f5f5f7; font: inherit; font-size: 12px; resize: vertical; }
+.modal input:focus, .modal textarea:focus { border-color: #777; }
+.modal footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.modal footer button { display: inline-flex; min-height: 37px; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 1px solid #f3f0e9; border-radius: 9px; background: #f3f0e9; color: #171717; font-size: 11px; font-weight: 650; cursor: pointer; }
+.modal footer .cancel { border-color: #343434; background: #202022; color: #ddd; }
+.modal footer button:disabled { opacity: .5; cursor: not-allowed; }
+.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 620px) { .page { padding: 18px 13px 28px; } .heading { align-items: flex-start; flex-direction: column; } .heading > button { width: 100%; } .backdrop { align-items: end; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); } .modal { border-radius: 17px 17px 12px 12px; padding: 16px; } }
