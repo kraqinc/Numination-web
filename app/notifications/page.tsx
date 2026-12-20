@@ -109,7 +109,7 @@ export default function NotificationsPage() {
         <div className={styles.filters}>
           <button type="button" className={filter === "all" ? styles.filterActive : styles.filter} onClick={() => setFilter("all")}>Todas</button>
           <button type="button" className={filter === "unread" ? styles.filterActive : styles.filter} onClick={() => setFilter("unread")}>No leídas {unread ? <span>{unread}</span> : null}</button>
-          <button type="button" className={filter === "projects" ? styles.filterActive : styles.filter} onClick={() => setFilter("projects")}>Sistema</button>
+          <button type="button" className={filter === "system" ? styles.filterActive : styles.filter} onClick={() => setFilter("system")}>Sistema</button>
         </div>
 
         {loading ? (
