@@ -414,8 +414,6 @@ export default function SettingsPage() {
             <div className={styles.categoryPanel}>
               {renderCategoryContent(selected)}
             </div>
-            {status ? <p className={styles.status} role="status"><Check size={14} />{status}</p> : null}
-            {error ? <p className={styles.error} role="alert">{error}</p> : null}
           </section>
 
           <div className={styles.mobileGroups}>
@@ -436,6 +434,9 @@ export default function SettingsPage() {
             ))}
           </div>
         </div>
+
+        {status ? <p className={styles.status} role="status"><Check size={14} />{status}</p> : null}
+        {error ? <p className={styles.error} role="alert">{error}</p> : null}
 
         <footer className={styles.logoutFooter}>
           <button type="button" onClick={() => void logout()}>
