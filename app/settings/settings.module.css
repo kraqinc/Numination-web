@@ -58,3 +58,91 @@
   .preferenceRow { gap: 10px; min-height: 62px; }
   .preferenceRow span { max-width: 260px; }
 }
+
+
+/* Ajustes: paneles, controles y navegación compacta en móvil */
+.settingsPage { padding-top: 4px; }
+.description { color: #929297; line-height: 1.55; }
+.settingsNav { border-color: #343434; }
+.navItem,
+.navActive {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.navItem { color: #c5c5ca; }
+.navItem:hover { background: #202022; }
+.navActive {
+  background: #242426;
+  color: #f5f5f7;
+  box-shadow: inset 0 0 0 1px #343438;
+}
+.panel {
+  padding: 20px;
+  border-color: #343434;
+  border-radius: 16px;
+  background: #171719;
+}
+.panel h2 { color: #f5f5f7; font-size: 14px; }
+.panelSub { color: #929297; }
+.preferenceRow { border-color: #343434; }
+.preferenceRow strong { color: #e9e9ed; font-size: 12px; }
+.preferenceRow span { color: #929297; font-size: 11px; }
+.profileIcon { border-color: #343434; background: #202022; color: #d0d0d5; }
+.outlineButton {
+  min-height: 36px;
+  border-color: #343434;
+  border-radius: 10px;
+  background: #202022;
+}
+.lightButton {
+  min-height: 38px;
+  border-radius: 10px;
+  background: #f3f0e9;
+}
+.profileButtons button { min-height: 34px; border-radius: 9px; }
+.segmented { border-color: #343434; background: #101010; }
+.segmented button { min-height: 31px; border-radius: 7px; font-size: 11px; }
+.segmented .segmentActive { background: #f3f0e9; color: #171717; }
+.switchOn { background: #0a84ff; }
+.selectWrap select {
+  min-height: 38px;
+  border-color: #343434;
+  border-radius: 9px;
+  background: #101010;
+}
+.profileText input {
+  border-color: #343434;
+  border-radius: 9px;
+  background: #101010;
+}
+@media (max-width: 900px) {
+  .settingsPage { padding: 2px 14px max(25px, env(safe-area-inset-bottom)); }
+  .settingsNav {
+    gap: 6px;
+    margin: 0 -2px;
+    padding: 0 2px 9px;
+    scrollbar-width: none;
+  }
+  .settingsNav::-webkit-scrollbar { display: none; }
+  .navItem,
+  .navActive { min-height: 38px; padding-inline: 12px; }
+}
+@media (max-width: 520px) {
+  .settingsPage { padding-inline: 11px; }
+  .settingsLayout { gap: 12px; }
+  .settingsContent { gap: 11px; }
+  .panel { padding: 16px 14px; }
+  .preferenceRow {
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+  .preferenceRow > div:first-child { flex-basis: 58%; }
+  .preferenceRow span { max-width: 100%; }
+  .profileRow { align-items: center; }
+  .profileRow > .outlineButton,
+  .profileButtons { margin-left: 0; }
+  .profileText { flex-basis: calc(100% - 60px); }
+}

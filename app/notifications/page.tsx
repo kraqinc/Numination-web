@@ -11,7 +11,7 @@ import {
 } from "@/app/workspace/api";
 import styles from "./notifications.module.css";
 
-type Filter = "all" | "unread" | "projects";
+type Filter = "all" | "unread" | "system";
 
 function timeLabel(value?: string) {
   const date = new Date(value || "");
@@ -65,7 +65,7 @@ export default function NotificationsPage() {
 
   const visible = useMemo(() => items.filter((item) => {
     if (filter === "unread") return item.read !== true;
-    if (filter === "projects") return (item.type || "").toUpperCase().includes("PROJECT");
+    if (filter === "system") { const type = (item.type || "").toUpperCase(); return type === "SYSTEM" || type.startsWith("SYSTEM_"); }
     return true;
   }), [items, filter]);
 
@@ -99,9 +99,9 @@ export default function NotificationsPage() {
       active="notifications"
       title="Notificaciones"
       actions={
-        <button type="button" className={styles.markAll} onClick={() => void markAll()} disabled={!unread || working}>
+        <button type="button" className={styles.markAll} onClick={() => void markAll()} disabled={!unread || working} title="Marcar leídas">
           {working ? <Loader2 size={14} className={styles.spin} /> : <Check size={14} />}
-          Marcar todo como leído
+          Marcar leídas
         </button>
       }
     >
@@ -109,7 +109,7 @@ export default function NotificationsPage() {
         <div className={styles.filters}>
           <button type="button" className={filter === "all" ? styles.filterActive : styles.filter} onClick={() => setFilter("all")}>Todas</button>
           <button type="button" className={filter === "unread" ? styles.filterActive : styles.filter} onClick={() => setFilter("unread")}>No leídas {unread ? <span>{unread}</span> : null}</button>
-          <button type="button" className={filter === "projects" ? styles.filterActive : styles.filter} onClick={() => setFilter("projects")}>Proyectos</button>
+          <button type="button" className={filter === "projects" ? styles.filterActive : styles.filter} onClick={() => setFilter("projects")}>Sistema</button>
         </div>
 
         {loading ? (

@@ -519,3 +519,125 @@
   .editorStatus { gap: 8px; padding: 0 9px; font-size: .62rem; }
   .previewFooter { padding: 0 9px; }
 }
+
+
+/* Coder usa el mismo lenguaje visual y conserva un layout de dos paneles */
+.page {
+  --bg: #101010;
+  --panel: #171719;
+  --surface: #1c1c1e;
+  --surface-raised: #242426;
+  --line: #343434;
+  --text: #f4f4f4;
+  --muted: #a1a1a6;
+  --accent: #f3f0e9;
+  background: var(--bg);
+}
+.topbar {
+  background: #111113;
+  border-bottom-color: #343434;
+}
+.backLink,
+.projectPicker { color: #d8d8dc; }
+.modeSwitch {
+  border-color: #343434;
+  background: #1c1c1e;
+}
+.modeSwitch .modeActive {
+  background: #f3f0e9;
+  color: #171717;
+}
+.workPanel { background: #101010; }
+.chatPanel { background: #101010; }
+.agentLabel { border-bottom-color: #343434; color: #e7e7eb; }
+.chatEmpty h1 { color: #f5f5f7; }
+.chatEmpty p,
+.promptHint { color: #929297; }
+.promptBox {
+  border-color: #343434;
+  border-radius: 15px;
+  background: #171719;
+}
+.promptBox:focus-within { border-color: #626267; }
+.promptBox textarea { color: #f5f5f7; }
+.sendButton { background: #f3f0e9; color: #171717; }
+.fileTabs,
+.editorStatus,
+.previewToolbar { border-color: #343434; background: #111113; }
+.fileTabActive { border-bottom-color: #f3f0e9; background: #1c1c1e; }
+.codeScroll { background: #171719; }
+.previewPanel { border-left-color: #343434; background: #171719; }
+.previewChecker { background-color: #171719; }
+.previewChecker {
+  background-image: linear-gradient(45deg, #1c1c1e 25%, transparent 25%), linear-gradient(-45deg, #1c1c1e 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1c1c1e 75%), linear-gradient(-45deg, transparent 75%, #1c1c1e 75%);
+}
+.previewTools .deviceActive { background: #343438; color: #f5f5f7; }
+.previewEmptyIcon { border-color: #343434; background: #202022; }
+@media (max-width: 680px) {
+  .topbar {
+    flex-basis: 56px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .topbarLeft { gap: 7px; }
+  .backLink { flex: 0 0 30px; width: 30px; justify-content: center; }
+  .backLink span,
+  .topDivider,
+  .projectPicker svg:first-child,
+  .projectPicker svg:last-child { display: none; }
+  .projectPicker { max-width: 115px; font-size: .72rem; }
+  .modeSwitch { justify-self: center; }
+  .modeSwitch button {
+    min-width: 54px;
+    min-height: 32px;
+    padding-inline: 8px;
+    font-size: .7rem;
+  }
+  .modeSwitch button svg { display: none; }
+  .topbarRight { gap: 2px; }
+  .mobilePreviewButton {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+  }
+  .workspace { display: block; }
+  .workPanel { width: 100%; height: 100%; }
+  .previewPanel {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-left: 0;
+    background: #101010;
+  }
+  .mobilePreviewVisible { display: flex; }
+  .mobileHidden { display: none; }
+  .chatPanel { padding: 0 13px max(12px, env(safe-area-inset-bottom)); }
+  .chatEmpty { padding: 16px 12px; }
+  .chatEmpty h1 { font-size: 22px; }
+  .promptBox { min-height: 54px; border-radius: 15px; }
+  .promptBox textarea { font-size: 13px; }
+  .promptHint { font-size: 10px; line-height: 1.4; }
+  .fileTabs { min-height: 47px; overflow-x: auto; }
+  .fileTab,
+  .fileTabActive { min-height: 47px; padding-inline: 11px; white-space: nowrap; }
+  .codeScroll { overscroll-behavior: contain; }
+  .code { font-size: .7rem; }
+  .editorStatus {
+    min-height: 38px;
+    gap: 8px;
+    padding-inline: 9px;
+    padding-bottom: env(safe-area-inset-bottom);
+    font-size: .61rem;
+  }
+  .previewToolbar { min-height: 46px; }
+  .previewFooter { min-height: 40px; }
+}
+@media (max-width: 390px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; padding-inline: 6px; }
+  .projectPicker { max-width: 88px; }
+  .modeSwitch { gap: 1px; padding: 2px; }
+  .modeSwitch button { min-width: 46px; padding-inline: 6px; }
+  .editorStatus span:nth-child(2) { display: none; }
+}

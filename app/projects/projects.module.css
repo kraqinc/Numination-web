@@ -72,3 +72,104 @@
 @media (max-width: 420px) {
   .sortButton { padding: 0 8px; font-size: 11px; }
 }
+
+
+/* Proyectos: superficie y controles alineados con el resto de Numination */
+.projectsPage { padding-top: 20px; }
+.search {
+  height: 42px;
+  border-color: #343434;
+  border-radius: 11px;
+  background: #171719;
+}
+.search input { color: #f4f4f4; }
+.sortButton {
+  min-height: 42px;
+  border-color: #343434;
+  border-radius: 11px;
+  background: #171719;
+}
+.primaryButton {
+  min-height: 42px;
+  padding-inline: 15px;
+  border-color: #f3f0e9;
+  border-radius: 11px;
+  background: #f3f0e9;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 650;
+}
+.primaryButton:hover { background: #fff; }
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 14px;
+}
+.projectCard {
+  min-height: 150px;
+  padding: 19px;
+  border-color: #343434;
+  border-radius: 16px;
+  background: #171719;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.projectCard:hover {
+  border-color: #55555b;
+  background: #1c1c1e;
+  transform: translateY(-2px);
+}
+.folderIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #242426;
+  color: #d8d8dc;
+}
+.projectCard h2 { color: #f5f5f7; font-size: 14px; }
+.projectCard p { color: #a1a1a6; }
+.cardMeta { color: #85858b; }
+.emptyIcon {
+  border-color: #343434;
+  background: #171719;
+  color: #a1a1a6;
+}
+.modal {
+  border-color: #343434;
+  border-radius: 18px;
+  background: #171719;
+}
+.modalHeader,
+.modalFooter { border-color: #343434; }
+.closeButton,
+.secondaryButton {
+  border-color: #343434;
+  background: #202022;
+}
+.fieldLabel input,
+.fieldLabel textarea {
+  border-color: #343434;
+  background: #101010;
+}
+@media (max-width: 760px) {
+  .projectsPage { padding: 15px 13px max(26px, env(safe-area-inset-bottom)); }
+  .toolbar { align-items: stretch; }
+  .search { min-height: 42px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .projectCard { min-height: 138px; }
+  .modalBackdrop {
+    align-items: end;
+    padding: 10px 8px max(8px, env(safe-area-inset-bottom));
+  }
+  .modal {
+    width: 100%;
+    max-height: min(88dvh, 720px);
+    border-radius: 18px 18px 13px 13px;
+  }
+}
+@media (max-width: 420px) {
+  .projectsPage { padding-inline: 11px; }
+  .toolbar { gap: 7px; }
+  .sortButton { padding-inline: 8px; }
+  .modalHeader,
+  .modalBody,
+  .modalFooter { padding-left: 15px; padding-right: 15px; }
+}
