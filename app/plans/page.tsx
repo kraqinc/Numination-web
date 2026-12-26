@@ -11,14 +11,18 @@ import {
 } from "@/app/workspace/api";
 import styles from "./plans.module.css";
 
-const BENEFITS: Record<"PRO" | "ULTIMATE", string[]> = {
-  PRO: ["Modelos avanzados", "Coder mejorado", "Generación y edición de imágenes", "Numi Voice", "Skills personalizadas", "Memoria ampliada", "Búsqueda web", "Mayor contexto"],
-  ULTIMATE: ["Acceso a modelos de mayor capacidad", "Coder avanzado", "Análisis de repositorios", "Edición de múltiples archivos", "Agentes de IA", "Generación y edición de imágenes prioritarias", "Skills avanzadas", "Memoria de proyectos", "Mayor capacidad de archivos", "Procesamiento prioritario"],
+const BENEFITS: Record<"PRO" | "MAX" | "BUSINESS", string[]> = {
+  PRO: ["Modelos avanzados", "Coder mejorado", "Generación y edición de imágenes", "Numi Voice", "Skills personalizadas", "Memoria ampliada", "Búsqueda web", "5.500 créditos al mes"],
+  MAX: ["Modelos de mayor capacidad", "Coder avanzado", "Análisis de repositorios", "Edición de múltiples archivos", "Agentes de IA", "Generación y edición de imágenes prioritarias", "Skills avanzadas", "Memoria de proyectos", "10.000 créditos al mes", "Procesamiento prioritario"],
+  BUSINESS: ["Todo lo incluido en Max", "Chats compartidos para equipos", "Hasta 10 miembros por chat compartido", "20.500 créditos al mes", "Administración de espacios de trabajo", "Prioridad de procesamiento"],
 };
 
-function keyFor(plan: BillingPlan): "PRO" | "ULTIMATE" {
-  return plan.tier === "ULTIMATE" ? "ULTIMATE" : "PRO";
+function keyFor(plan: BillingPlan): "PRO" | "MAX" | "BUSINESS" {
+  if (plan.tier === "BUSINESS") return "BUSINESS";
+  if (plan.tier === "MAX") return "MAX";
+  return "PRO";
 }
+
 function formatCredits(value: number) {
   return new Intl.NumberFormat("es-CO").format(value);
 }
@@ -116,7 +120,7 @@ export default function PlansPage() {
                 <article key={plan.id} className={styles.planCard + (current ? " " + styles.featured : "")}>
                   {current ? <span className={styles.recommended}>Recomendado</span> : null}
                   <h3>{plan.title.replace(/^Numination\s*/i, "")}</h3>
-                  <p className={styles.description}>{key === "PRO" ? "Potencia tu productividad diaria" : "Para creadores y desarrolladores avanzados"}</p>
+                  <p className={styles.description}>{key === "PRO" ? "Potencia tu productividad diaria" : key === "BUSINESS" ? "Trabajo compartido y administración para equipos" : "Para creadores y desarrolladores avanzados"}</p>
                   <div className={styles.price}>{price}</div>
                   <small>{formatCredits(plan.credits)} créditos · {plan.period === "monthly" ? "cada 30 días" : "por periodo"}</small>
                   <button type="button" className={current ? styles.subscribeLight : styles.subscribe} onClick={() => void subscribe(plan)} disabled={!paypalEnabled || Boolean(working)}>
