@@ -21,7 +21,7 @@ const SUGGESTIONS = [
   "Darme ideas",
 ];
 
-function wait(ms: number) {
+function looksLikeCodingRequest(prompt: string) {\n  const value = prompt.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();\n  const action = /\\b(crea|crear|haz|hacer|construye|construir|implementa|implementar|desarrolla|desarrollar|escribe|escribir|genera|generar|programa|programar|corrige|corregir|arregla|arreglar|depura|debug|refactoriza|refactorizar|modifica|modificar|anade|agrega|configura|monta|arma|revisa|analiza|optimiza|create|make|build|develop|implement|write|generate|fix|refactor|review|analyze|optimize|add|update|configure)\\b/.test(value);\n  const context = /\\b(codigo|programa|programacion|software|aplicacion|app|bot|chatbot|web|sitio|pagina|script|componente|api|backend|frontend|base de datos|interfaz|repositorio|proyecto|proyectos|repo|dashboard|modulo|funcion|endpoint|clase|website|site|code|coding|programming|application|project|projects|database|component|interface|repository|module|function|server|client|feature|flutter|dart|react|next\\.?js|javascript|typescript|python|node\\.?js|java|kotlin|swift|sql|html|css|rust|golang)\\b/.test(value);\n  return action && context;\n}\n\nfunction wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
@@ -35,6 +35,7 @@ export function ChatApp() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [coderHandoffPrompt, setCoderHandoffPrompt] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const loadSequenceRef = useRef(0);
@@ -62,6 +63,7 @@ export function ChatApp() {
     if (!isValidChatId(id)) {
       setActiveId(null);
       setMessages([]);
+      setCoderHandoffPrompt(null);
       setError("El enlace de esta conversación no contiene un ID válido.");
       return;
     }
@@ -70,12 +72,18 @@ export function ChatApp() {
     setSending(false);
     setActiveId(id);
     setMessages([]);
+    setCoderHandoffPrompt(null);
     setError("");
 
     try {
       const nextMessages = await listMessages(id);
       if (sequence === loadSequenceRef.current) {
         setMessages(nextMessages);
+        const last = nextMessages[nextMessages.length - 1];
+        const previous = nextMessages[nextMessages.length - 2];
+        if (last?.role === "assistant" && previous?.role === "user" && looksLikeCodingRequest(previous.content)) {
+          setCoderHandoffPrompt(previous.content);
+        }
       }
     } catch (cause) {
       if (sequence !== loadSequenceRef.current) return;
@@ -90,6 +98,7 @@ export function ChatApp() {
     sendSequenceRef.current += 1;
     setActiveId(null);
     setMessages([]);
+    setCoderHandoffPrompt(null);
     setInput("");
     setSending(false);
     setError("");
@@ -323,7 +332,7 @@ export function ChatApp() {
               {sending && !messages.some((message) => message.id.startsWith("tmp-assistant-") && message.content) ? (
                 <div className={styles.thinking}><span /> Numination está pensando…</div>
               ) : null}
-              <div ref={bottomRef} />
+              {coderHandoffPrompt ? (\n                <section className={styles.coderHandoff} aria-label="Continuar en Coder">\n                  <div className={styles.coderHandoffHeader}>\n                    <span className={styles.coderHandoffIcon} aria-hidden="true">›_</span>\n                    <div>\n                      <strong>Continuar en Coder</strong>\n                      <p>Abre este proyecto en el entorno de desarrollo.</p>\n                    </div>\n                  </div>\n                  <div className={styles.coderHandoffActions}>\n                    <button type="button" className={styles.stayInChat} onClick={() => setCoderHandoffPrompt(null)}>Quedarse en chat</button>\n                    <button type="button" className={styles.goToCoder} onClick={() => router.push("/coder?prompt=" + encodeURIComponent(coderHandoffPrompt))}>Ir <span aria-hidden="true">→</span></button>\n                  </div>\n                </section>\n              ) : null}\n              <div ref={bottomRef} />
             </div>
           )}
         </div>
