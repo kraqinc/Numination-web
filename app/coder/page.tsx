@@ -50,6 +50,8 @@ const codeLines = [
 ];
 
 export default function CoderPage() {
+  const searchParams = useSearchParams();
+  const incomingPrompt = searchParams.get("prompt") ?? "";
   const [mode, setMode] = useState<WorkspaceMode>("chat");
   const [previewOpen, setPreviewOpen] = useState(true);
   const [mobilePreview, setMobilePreview] = useState(false);
@@ -57,6 +59,10 @@ export default function CoderPage() {
   const [activeTab, setActiveTab] = useState("PlanCard.tsx");
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (incomingPrompt) setDraft(incomingPrompt);
+  }, [incomingPrompt]);
 
   function sendDraft() {
     if (!draft.trim()) return;
