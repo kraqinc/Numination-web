@@ -256,6 +256,7 @@ export function ChatApp() {
         // Mantener la respuesta final devuelta por la cola si falla la lectura del historial.
       }
 
+      if (looksLikeCodingRequest(content)) setCoderHandoffPrompt(content);
       window.dispatchEvent(new Event("numination:chats-updated"));
     } catch (cause) {
       if (sequence !== sendSequenceRef.current) return;
