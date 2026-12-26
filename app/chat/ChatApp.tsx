@@ -21,7 +21,14 @@ const SUGGESTIONS = [
   "Darme ideas",
 ];
 
-function looksLikeCodingRequest(prompt: string) {\n  const value = prompt.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();\n  const action = /\\b(crea|crear|haz|hacer|construye|construir|implementa|implementar|desarrolla|desarrollar|escribe|escribir|genera|generar|programa|programar|corrige|corregir|arregla|arreglar|depura|debug|refactoriza|refactorizar|modifica|modificar|anade|agrega|configura|monta|arma|revisa|analiza|optimiza|create|make|build|develop|implement|write|generate|fix|refactor|review|analyze|optimize|add|update|configure)\\b/.test(value);\n  const context = /\\b(codigo|programa|programacion|software|aplicacion|app|bot|chatbot|web|sitio|pagina|script|componente|api|backend|frontend|base de datos|interfaz|repositorio|proyecto|proyectos|repo|dashboard|modulo|funcion|endpoint|clase|website|site|code|coding|programming|application|project|projects|database|component|interface|repository|module|function|server|client|feature|flutter|dart|react|next\\.?js|javascript|typescript|python|node\\.?js|java|kotlin|swift|sql|html|css|rust|golang)\\b/.test(value);\n  return action && context;\n}\n\nfunction wait(ms: number) {
+function looksLikeCodingRequest(prompt: string) {
+  const value = prompt.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const action = /\b(crea|crear|haz|hacer|construye|construir|implementa|implementar|desarrolla|desarrollar|escribe|escribir|genera|generar|programa|programar|corrige|corregir|arregla|arreglar|depura|debug|refactoriza|refactorizar|modifica|modificar|anade|agrega|configura|monta|arma|revisa|analiza|optimiza|create|make|build|develop|implement|write|generate|fix|refactor|review|analyze|optimize|add|update|configure)\b/.test(value);
+  const context = /\b(codigo|programa|programacion|software|aplicacion|app|bot|chatbot|web|sitio|pagina|script|componente|api|backend|frontend|base de datos|interfaz|repositorio|proyecto|proyectos|repo|dashboard|modulo|funcion|endpoint|clase|website|site|code|coding|programming|application|project|projects|database|component|interface|repository|module|function|server|client|feature|flutter|dart|react|next\.?js|javascript|typescript|python|node\.?js|java|kotlin|swift|sql|html|css|rust|golang)\b/.test(value);
+  return action && context;
+}
+
+function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
 
@@ -332,7 +339,22 @@ export function ChatApp() {
               {sending && !messages.some((message) => message.id.startsWith("tmp-assistant-") && message.content) ? (
                 <div className={styles.thinking}><span /> Numination está pensando…</div>
               ) : null}
-              {coderHandoffPrompt ? (\n                <section className={styles.coderHandoff} aria-label="Continuar en Coder">\n                  <div className={styles.coderHandoffHeader}>\n                    <span className={styles.coderHandoffIcon} aria-hidden="true">›_</span>\n                    <div>\n                      <strong>Continuar en Coder</strong>\n                      <p>Abre este proyecto en el entorno de desarrollo.</p>\n                    </div>\n                  </div>\n                  <div className={styles.coderHandoffActions}>\n                    <button type="button" className={styles.stayInChat} onClick={() => setCoderHandoffPrompt(null)}>Quedarse en chat</button>\n                    <button type="button" className={styles.goToCoder} onClick={() => router.push("/coder?prompt=" + encodeURIComponent(coderHandoffPrompt))}>Ir <span aria-hidden="true">→</span></button>\n                  </div>\n                </section>\n              ) : null}\n              <div ref={bottomRef} />
+              {coderHandoffPrompt ? (
+                <section className={styles.coderHandoff} aria-label="Continuar en Coder">
+                  <div className={styles.coderHandoffHeader}>
+                    <span className={styles.coderHandoffIcon} aria-hidden="true">›_</span>
+                    <div>
+                      <strong>Continuar en Coder</strong>
+                      <p>Abre este proyecto en el entorno de desarrollo.</p>
+                    </div>
+                  </div>
+                  <div className={styles.coderHandoffActions}>
+                    <button type="button" className={styles.stayInChat} onClick={() => setCoderHandoffPrompt(null)}>Quedarse en chat</button>
+                    <button type="button" className={styles.goToCoder} onClick={() => router.push("/coder?prompt=" + encodeURIComponent(coderHandoffPrompt))}>Ir <span aria-hidden="true">→</span></button>
+                  </div>
+                </section>
+              ) : null}
+              <div ref={bottomRef} />
             </div>
           )}
         </div>
