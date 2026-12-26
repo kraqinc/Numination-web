@@ -63,7 +63,7 @@ export function ResetPasswordScreen() {
   }
 
   return (
-    <AuthShell title="Restablecer contraseña">
+    <AuthShell>
       <AuthCard>
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-700">
           <Lock size={23} aria-hidden="true" />
