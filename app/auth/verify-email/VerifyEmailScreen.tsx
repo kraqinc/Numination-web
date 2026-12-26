@@ -98,7 +98,7 @@ function VerifyEmailContent() {
   if (loading) return <main className={styles.loadingPage}><PremiumSkeleton /></main>;
 
   return (
-    <AuthShell title="Verifica tu correo" wide>
+    <AuthShell>
       <h1 className={styles.displayTitle}>Imagina lo que está por nacer</h1>
       <p className={styles.displaySubtitle}>Tu espacio para convertir dudas en ideas</p>
       <AuthCard>
