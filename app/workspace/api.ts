@@ -80,7 +80,7 @@ export type BillingPlan = {
   priceCop: number;
   priceLabel: string;
   bestValue: boolean;
-  tier?: "PRO" | "ULTIMATE";
+  tier?: "PRO" | "MAX" | "BUSINESS";
   priceUsd?: string;
   period?: "monthly";
   tierDurationDays?: number;
