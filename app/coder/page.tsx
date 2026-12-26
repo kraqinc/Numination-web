@@ -50,7 +50,6 @@ const codeLines = [
 ];
 
 export default function CoderPage() {
-  const [incomingPrompt, setIncomingPrompt] = useState("");
   const [mode, setMode] = useState<WorkspaceMode>("chat");
   const [previewOpen, setPreviewOpen] = useState(true);
   const [mobilePreview, setMobilePreview] = useState(false);
@@ -62,7 +61,6 @@ export default function CoderPage() {
   useEffect(() => {
     const prompt = new URLSearchParams(window.location.search).get("prompt") ?? "";
     if (prompt) {
-      setIncomingPrompt(prompt);
       setDraft(prompt);
     }
   }, []);
