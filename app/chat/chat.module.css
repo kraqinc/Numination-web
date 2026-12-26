@@ -368,3 +368,50 @@
 @media (max-width: 360px) {
   .suggestions { grid-template-columns: 1fr; }
 }
+
+
+.coderHandoff {
+  width: min(100%, 620px);
+  margin: 12px 0 8px;
+  padding: 18px;
+  border: 1px solid #343434;
+  border-radius: 18px;
+  background: #171719;
+  box-sizing: border-box;
+}
+.coderHandoffHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.coderHandoffIcon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #414141;
+  border-radius: 9px;
+  color: #f3f0e9;
+  font: 600 18px ui-monospace, monospace;
+}
+.coderHandoffHeader strong { color: #f5f5f7; font-size: 14px; font-weight: 650; }
+.coderHandoffHeader p { margin: 6px 0 0; color: #929297; font-size: 12px; line-height: 1.5; }
+.coderHandoffActions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.coderHandoffActions button {
+  min-height: 44px;
+  border: 1px solid #343434;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stayInChat { background: transparent; color: #e5e5e7; }
+.goToCoder { display: flex; align-items: center; justify-content: center; gap: 10px; background: #f3f0e9; color: #171717; }
+.coderHandoffActions button:hover { filter: brightness(1.12); }
+@media (max-width: 520px) {
+  .coderHandoff { padding: 15px; border-radius: 16px; }
+  .coderHandoffActions { gap: 8px; }
+  .coderHandoffActions button { min-height: 42px; font-size: 12px; }
+}
